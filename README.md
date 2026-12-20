@@ -40,6 +40,7 @@ npm run preview      # http://127.0.0.1:5181
 
 ```powershell
 npm run typecheck    # обе workspace-единицы
+npm test             # unit-тесты темы и нормализации фонов
 npm run test:ui      # Playwright Core + системный Chrome; нужен запущенный preview
 ```
 

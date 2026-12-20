@@ -42,7 +42,8 @@
   ],
   "scripts": {
     "build": "vite build && tsc -p tsconfig.build.json",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/theme.test.mjs"
   },
   "peerDependencies": {
     "@ant-design/icons": ">=6.0.0",
