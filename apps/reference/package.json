@@ -1,0 +1,21 @@
+{
+  "name": "@xaylpq/ui-kit-reference",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5181",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 5181",
+    "typecheck": "tsc --noEmit",
+    "test:ui": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "@ant-design/icons": "6.3.4",
+    "@xaylpq/ui-kit": "0.1.0",
+    "antd": "6.7.2",
+    "dayjs": "1.11.23",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "devkit-ui-kit-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Devkit UI Kit — liquid glass reference design system and Ant Design layout lab.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @xaylpq/ui-kit-reference",
+    "build": "npm run build -w @xaylpq/ui-kit && npm run build -w @xaylpq/ui-kit-reference",
+    "preview": "npm run preview -w @xaylpq/ui-kit-reference",
+    "typecheck": "npm run typecheck -w @xaylpq/ui-kit && npm run typecheck -w @xaylpq/ui-kit-reference",
+    "test:ui": "npm run test:ui -w @xaylpq/ui-kit-reference"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "playwright-core": "^1.58.0",
+    "typescript": "^5.9.3",
+    "vite": "8.3.8"
+  }
+}

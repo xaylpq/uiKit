@@ -1,0 +1,18 @@
+{
+  "name": "devkit UI — Liquid Glass Reference Kit",
+  "short_name": "devkit UI",
+  "description": "Референс дизайн-системы devkit: liquid glass, темы, фоны и Ant Design layout.",
+  "start_url": "/#/",
+  "display": "standalone",
+  "background_color": "#eef1fa",
+  "theme_color": "#5b5ce6",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

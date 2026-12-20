@@ -1,0 +1,30 @@
+name: UI kit checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Start reference preview
+        run: |
+          npm run preview > /tmp/uikit-preview.log 2>&1 &
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:5181/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/uikit-preview.log
+          exit 1
+      - run: npm run test:ui
