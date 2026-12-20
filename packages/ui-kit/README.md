@@ -29,6 +29,7 @@ Peer-зависимости: `react >= 19`, `react-dom >= 19`, `antd >= 6`, `@an
 - `Button`, `IconButton`, `Badge`, `StatusPill`, `Avatar`, `Alert`, `EmptyState`, `Spinner`, `PageHeader`.
 - `TextField`, `TextAreaField`, `SelectField`, `SearchField`, `CheckboxField`, `SwitchField` — AntD controls под токенами kit.
 - `Monogram`, `HarnessAvatar`, `ProgressRing`, `Sparkline`, `MetricCard`, `DecisionRow`, `GateChecklist`, `EvidenceTile`, `Checklist` — паттерны owner-console.
+- `Dataset<T>`, `KanbanBoard<T>`, `GanttChart<T>` — таблица-датасет с поиском/сортировкой/группами/скрытием колонок/пагинацией, Kanban с drag-and-drop и доступным selector-ом, Gantt-шкала по датам с прогрессом и линией «сегодня».
 - `Layout`, `Row`, `Col`, `Flex`, `Space`, `Splitter`, `Divider`, `Affix`, `Anchor`, `Breadcrumb`, `FloatButton`, `Masonry`, `Watermark` — прямые реэкспорты Ant Design 6; стилизуются токенами kit.
 
 ## Токены

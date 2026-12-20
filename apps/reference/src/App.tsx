@@ -10,6 +10,7 @@ import {
   GithubOutlined,
   LayoutOutlined,
   MenuOutlined,
+  ProjectOutlined,
 } from '@ant-design/icons';
 import { Drawer } from 'antd';
 import {
@@ -27,16 +28,18 @@ import { Overview } from './pages/Overview';
 import { Foundations } from './pages/Foundations';
 import { ThemeLab } from './pages/ThemeLab';
 import { Components } from './pages/Components';
+import { Planning } from './pages/Planning';
 import { LayoutLab } from './pages/LayoutLab';
 import { Patterns } from './pages/Patterns';
 
-type Route = '/' | '/foundations' | '/theme' | '/components' | '/layout' | '/patterns';
+type Route = '/' | '/foundations' | '/theme' | '/components' | '/data' | '/layout' | '/patterns';
 
 const NAV: { to: Route; label: string; icon: React.ReactNode; group: string; caption: string }[] = [
   { to: '/', label: 'Обзор', icon: <AppstoreOutlined />, group: 'Начало', caption: 'Зачем этот kit' },
   { to: '/foundations', label: 'Основа', icon: <ExperimentOutlined />, group: 'Основа', caption: 'Токены и материал' },
   { to: '/theme', label: 'Тема и фон', icon: <BgColorsOutlined />, group: 'Основа', caption: 'Theme Studio' },
   { to: '/components', label: 'Компоненты', icon: <BuildOutlined />, group: 'Библиотека', caption: '20+ экспортов' },
+  { to: '/data', label: 'Данные · Гант', icon: <ProjectOutlined />, group: 'Библиотека', caption: 'Dataset · Kanban · Gantt' },
   { to: '/layout', label: 'Layout · AntD', icon: <LayoutOutlined />, group: 'Библиотека', caption: '12 инструментов' },
   { to: '/patterns', label: 'Паттерны', icon: <AppstoreOutlined />, group: 'Библиотека', caption: 'Owner Console' },
 ];
@@ -145,6 +148,7 @@ function ReferenceApp() {
               {route === '/foundations' && <Foundations />}
               {route === '/theme' && <ThemeLab />}
               {route === '/components' && <Components />}
+              {route === '/data' && <Planning />}
               {route === '/layout' && <LayoutLab navigate={(path) => navigate(path as Route)} />}
               {route === '/patterns' && <Patterns />}
             </div>

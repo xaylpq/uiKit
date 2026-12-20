@@ -10,6 +10,7 @@
 - **Theme engine** — светлая / тёмная / системная тема, акцент, три пресета стекла и тонкая настройка ползунками;
 - **Фон** — `aurora`, `lagoon`, `dusk`, `paper`, `none` и собственная картинка (URL, файл или `data:image`);
 - **Компоненты** — выделены из Atlas, Atlas Personal и утверждённого прототипа Devkit Owner Console;
+- **Данные и планирование** — `Dataset` (поиск, сортировка, группы, колонки, пагинация), `KanbanBoard` (drag-and-drop + selector для клавиатуры) и `GanttChart` (диапазон по датам, прогресс, линия «сегодня»);
 - **Layout Ant Design 6** — все инструменты компоновки реэкспортируются из AntD: `Layout`, `Row`, `Col`, `Flex`, `Space`, `Splitter`, `Divider`, `Affix`, `Anchor`, `Breadcrumb`, `FloatButton`, `Masonry`, `Watermark`.
 
 ## Структура
@@ -100,6 +101,7 @@ interface ThemePrefs {
 - **Примитивы:** `GlassPanel`, `Card`, `Button`, `IconButton`, `Badge`, `StatusPill`, `Avatar`, `Alert`, `EmptyState`, `Spinner`, `PageHeader`.
 - **Поля:** `TextField`, `TextAreaField`, `SelectField`, `SearchField`, `CheckboxField`, `SwitchField`.
 - **Паттерны прототипа:** `Monogram`, `HarnessAvatar`, `ProgressRing`, `Sparkline`, `MetricCard`, `DecisionRow`, `GateChecklist`, `EvidenceTile`, `Checklist`.
+- **Данные и планирование:** `Dataset`, `KanbanBoard`, `GanttChart`.
 - **Ant Design bridge:** прозрачные поверхности, поля, таблицы, табы, модалки, drawer, popover и dropdown получают токены kit через `ConfigProvider` + CSS-переменные. Поведение и доступность остаются AntD.
 
 Подробнее — [README пакета](packages/ui-kit/README.md) и [происхождение компонентов](docs/provenance.md).
@@ -113,6 +115,8 @@ interface ThemePrefs {
 ![Тёмная тема с фотографией](apps/reference/screenshots/theme-dark.png)
 
 ![Layout Lab](apps/reference/screenshots/layout.png)
+
+![Dataset, Kanban и Gantt](apps/reference/screenshots/data.png)
 
 ## Лицензия
 

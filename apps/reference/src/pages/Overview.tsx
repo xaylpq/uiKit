@@ -178,7 +178,7 @@ export function Overview({ navigate }: { navigate: (path: string) => void }) {
             <div className="ov-include-icon ov-include-green"><AppstoreOutlined /></div>
             <div className="ov-include-copy">
               <h3>Компоненты</h3>
-              <p>Кнопки, поля, бейджи, метрики, решения, гейты, доказательства, чек-листы и стеклянные оболочки Ant Design.</p>
+              <p>Кнопки, поля, бейджи, метрики, решения, гейты, доказательства, чек-листы, датасеты, Kanban и Gantt.</p>
               <button className="ov-text-link" onClick={() => navigate('/components')}>Смотреть витрину <ArrowRightOutlined /></button>
             </div>
           </GlassPanel>

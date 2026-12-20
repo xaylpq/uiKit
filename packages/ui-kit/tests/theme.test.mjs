@@ -3,8 +3,11 @@ import test from 'node:test';
 import {
   ACCENT_PRESETS,
   BACKGROUNDS,
+  Dataset,
   DEFAULT_THEME,
+  GanttChart,
   GLASS_PRESETS,
+  KanbanBoard,
   accentContrast,
   loadThemePrefs,
   normalizeTheme,
@@ -19,6 +22,9 @@ test('presets are complete and sane', () => {
   assert.deepEqual(BACKGROUNDS.map((item) => item.value), ['aurora', 'lagoon', 'dusk', 'paper', 'image', 'none']);
   assert.deepEqual(normalizeTheme(null), DEFAULT_THEME);
   assert.deepEqual(normalizeTheme(undefined), DEFAULT_THEME);
+  assert.equal(typeof Dataset, 'function');
+  assert.equal(typeof GanttChart, 'function');
+  assert.equal(typeof KanbanBoard, 'function');
 });
 
 test('normalizeTheme clamps numbers and rejects invalid values', () => {

@@ -76,6 +76,29 @@ try {
   });
   console.log('✓ компоненты: формы, доказательства, чек-лист и стеклянная Modal AntD');
 
+  // Dataset / Kanban / Gantt: real data components, not only layout demos.
+  await page.locator('.ref-nav-item[href="#/data"]').click();
+  await page.getByRole('heading', { name: 'Данные. Доска. Время.' }).waitFor();
+  assert.equal(await page.locator('.dk-dataset-row').count(), 5, 'pageSize=5 на первой странице Dataset');
+  const datasetSearch = page.getByLabel('Поиск по датасету');
+  await datasetSearch.fill('Яндекс');
+  assert.equal(await page.locator('.dk-dataset-row').count(), 4, 'поиск по датасету фильтрует строки');
+  await datasetSearch.fill('');
+  await page.locator('.dk-dataset-sort', { hasText: 'Сумма' }).click();
+  assert.match(await page.locator('.dk-dataset-row').first().innerText(), /Аренда квартиры/);
+  await page.locator('.dk-dataset-columns > summary').click();
+  await page.locator('.dk-dataset-column-toggle', { hasText: 'Статус' }).click();
+  assert.equal(await page.locator('.dk-dataset-table thead th').count(), 4, 'колонка скрывается из меню');
+  assert.equal(await page.locator('.dk-kanban-card').count(), 7);
+  await page.getByLabel('Переместить карточку AP-157').selectOption('development');
+  await page.locator('.dk-kanban-column', { hasText: 'Разработка' }).locator('.dk-kanban-card', { hasText: 'AP-157' }).waitFor();
+  assert.equal(await page.locator('.dk-gantt-row').count(), 6);
+  assert.equal(await page.locator('.dk-gantt-today').count(), 6);
+  assert.equal(await page.locator('.dk-gantt-today em').count(), 1, 'подпись «сегодня» рисуется только в первой строке');
+  await page.locator('.dk-gantt-bar').first().click();
+  await page.getByText('Открыт тикет AP-154').waitFor();
+  console.log('✓ Dataset, Kanban и Gantt: поиск, сортировка, скрытие колонок, перенос карточки, клик по бару');
+
   // Layout Lab: Layout collapse, Flex controls, Anchor without hash-route capture.
   await page.locator('.ref-nav-item[href="#/layout"]').click();
   await page.getByRole('heading', { name: 'Все инструменты компоновки.' }).waitFor();
@@ -94,7 +117,7 @@ try {
   console.log('✓ Layout Lab: Layout, Grid, Flex, Splitter, Anchor, Masonry, Watermark, FloatButton');
 
   // No horizontal overflow on desktop routes.
-  for (const route of ['/', '/foundations', '/theme', '/components', '/layout', '/patterns']) {
+  for (const route of ['/', '/foundations', '/theme', '/components', '/data', '/layout', '/patterns']) {
     await go(route);
     await page.waitForTimeout(180);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -111,7 +134,7 @@ try {
   await mobile.getByRole('heading', { name: 'Библиотека материалов и состояний.' }).waitFor();
   await mobile.waitForTimeout(250);
   assert.ok(await mobile.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
-  for (const route of ['/foundations', '/theme', '/layout', '/patterns']) {
+  for (const route of ['/foundations', '/theme', '/data', '/layout', '/patterns']) {
     await mobile.evaluate((next) => { window.location.hash = `#${next}`; }, route);
     await mobile.waitForTimeout(220);
     const overflow = await mobile.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

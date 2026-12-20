@@ -100,3 +100,6 @@ export {
   TextField,
 } from './controls';
 export type { SelectOption } from './controls';
+
+export { Dataset, GanttChart, KanbanBoard } from './data';
+export type { DatasetColumn, DatasetProps, GanttItem, GanttProps, KanbanBoardProps, KanbanColumn } from './data';
