@@ -4,6 +4,25 @@
   "description": "Devkit UI Kit: liquid glass primitives, theme engine and Ant Design layout tools.",
   "license": "MIT",
   "type": "module",
+  "homepage": "https://dev.znws-project.ru/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xaylpq/uiKit.git"
+  },
+  "keywords": [
+    "devkit",
+    "ui-kit",
+    "design-system",
+    "liquid-glass",
+    "antd",
+    "react"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "sideEffects": [
     "**/*.css"
   ],
