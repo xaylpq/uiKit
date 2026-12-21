@@ -9,6 +9,7 @@ import {
 } from '@ant-design/icons';
 import { useId } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
+import { t } from './i18n';
 import { Badge, Button, cx } from './primitives';
 import type { Tone } from './primitives';
 
@@ -41,7 +42,7 @@ export type HarnessKind = 'dsh' | 'codex' | 'freehand' | 'done' | 'human' | 'cla
 
 export function HarnessAvatar({ kind, size = 24, ring = false }: { kind: HarnessKind; size?: number; ring?: boolean }) {
   const labels: Record<HarnessKind, string> = {
-    dsh: 'D', codex: 'C', freehand: 'F', done: '✓', human: 'В', claude: 'A',
+    dsh: 'D', codex: 'C', freehand: 'F', done: '✓', human: t('ui.patterns.harness.human'), claude: 'A',
   };
   return (
     <span
@@ -192,7 +193,7 @@ export function DecisionRow({
       </span>
       <span className="dk-decision-copy">
         <span className="dk-decision-meta">
-          <Badge tone={kind === 'release' ? 'teal' : 'violet'}>{kicker ?? (kind === 'release' ? 'Выпуск' : 'Тикет')}</Badge>
+          <Badge tone={kind === 'release' ? 'teal' : 'violet'}>{kicker ?? (kind === 'release' ? t('ui.patterns.decision.release') : t('ui.patterns.decision.ticket'))}</Badge>
           {meta}
         </span>
         <strong>{title}</strong>
@@ -238,7 +239,7 @@ export interface GateItem {
 }
 
 export function GateChecklist({
-  eyebrow = 'Ваше решение',
+  eyebrow = t('ui.patterns.gate.eyebrow'),
   title,
   description,
   items,
@@ -277,9 +278,9 @@ export type EvidenceKind = 'playwright' | 'tests' | 'ci' | 'security';
 
 const evidenceLabels: Record<EvidenceKind, string> = {
   playwright: 'Playwright',
-  tests: 'Тесты',
+  tests: t('ui.patterns.evidence.tests'),
   ci: 'CI',
-  security: 'Безопасность',
+  security: t('ui.patterns.evidence.security'),
 };
 
 export function EvidenceTile({
@@ -337,7 +338,7 @@ export function Checklist({
   const done = items.filter((item) => item.done).length;
   return (
     <div className="dk-checklist">
-      {title && <div className="dk-checklist-head"><span>{title}</span><small>{done} из {items.length}</small></div>}
+      {title && <div className="dk-checklist-head"><span>{title}</span><small>{t('ui.patterns.checklist.progress', { done, total: items.length })}</small></div>}
       {items.map((item) => (
         <button
           type="button"

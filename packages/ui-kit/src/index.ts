@@ -44,6 +44,7 @@ export {
   ThemeModeSwitch,
   ThemeProvider,
   ThemeStudio,
+  ThemeStudioDrawer,
   accentContrast,
   applyTheme,
   loadThemePrefs,
@@ -52,8 +53,11 @@ export {
   saveThemePrefs,
   useTheme,
 } from './theme';
-export type { BackgroundPreset, ThemeMode, ThemePrefs } from './theme';
+export type { BackgroundPreset, ThemeMode, ThemePrefs, ThemeStudioDrawerProps } from './theme';
 export { ThemeBackdrop } from './backdrop';
+
+export { Drawer } from './overlays';
+export type { DrawerProps } from './overlays';
 
 export {
   Alert,
@@ -103,3 +107,6 @@ export type { SelectOption } from './controls';
 
 export { Dataset, GanttChart, KanbanBoard } from './data';
 export type { DatasetColumn, DatasetProps, GanttItem, GanttProps, KanbanBoardProps, KanbanColumn } from './data';
+
+export { getLocale, ru, setLocale, t } from './i18n';
+export type { Locale, MessageKey } from './i18n';

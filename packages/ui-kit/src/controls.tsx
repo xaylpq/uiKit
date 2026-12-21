@@ -2,6 +2,7 @@ import { Checkbox, Input, Select, Switch } from 'antd';
 import { SearchOutlined } from '@ant-design/icons';
 import { useId } from 'react';
 import type { ReactNode } from 'react';
+import { t } from './i18n';
 import { cx } from './primitives';
 
 function FieldShell({
@@ -138,7 +139,7 @@ export function SelectField({
   value,
   onChange,
   options,
-  placeholder = 'Выберите значение',
+  placeholder = t('ui.controls.selectPlaceholder'),
   disabled,
   id,
   className,
@@ -175,8 +176,8 @@ export function SelectField({
 export function SearchField({
   value,
   onChange,
-  placeholder = 'Поиск…',
-  ariaLabel = 'Поиск',
+  placeholder = t('ui.controls.searchPlaceholder'),
+  ariaLabel = t('ui.controls.searchAria'),
   className,
 }: {
   value: string;

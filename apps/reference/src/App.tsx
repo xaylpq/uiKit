@@ -12,7 +12,6 @@ import {
   MenuOutlined,
   ProjectOutlined,
 } from '@ant-design/icons';
-import { Drawer } from 'antd';
 import {
   Badge,
   Button,
@@ -21,7 +20,7 @@ import {
   IconButton,
   ThemeBackdrop,
   ThemeProvider,
-  ThemeStudio,
+  ThemeStudioDrawer,
   useTheme,
 } from '@xaylpq/ui-kit';
 import { Overview } from './pages/Overview';
@@ -160,15 +159,11 @@ function ReferenceApp() {
         </div>
       </div>
 
-      <Drawer
+      <ThemeStudioDrawer
         open={studioOpen}
         onClose={() => setStudioOpen(false)}
-        width={430}
-        title={<span className="ref-drawer-title"><BgColorsOutlined /> Тема и фон</span>}
         className="ref-theme-drawer"
-      >
-        <ThemeStudio />
-      </Drawer>
+      />
       <FloatButton.BackTop visibilityHeight={340} className="ref-backtop" />
     </>
   );

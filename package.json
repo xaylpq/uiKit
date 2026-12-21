@@ -14,7 +14,8 @@
     "preview": "npm run preview -w @xaylpq/ui-kit-reference",
     "typecheck": "npm run typecheck -w @xaylpq/ui-kit && npm run typecheck -w @xaylpq/ui-kit-reference",
     "test": "npm run build -w @xaylpq/ui-kit && npm test -w @xaylpq/ui-kit",
-    "test:ui": "npm run test:ui -w @xaylpq/ui-kit-reference"
+    "test:ui": "npm run test:ui -w @xaylpq/ui-kit-reference",
+    "test:ux": "npm run test:ux -w @xaylpq/ui-kit-reference"
   },
   "devDependencies": {
     "@types/node": "^24.10.0",

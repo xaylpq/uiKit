@@ -3,6 +3,7 @@ import { Checkbox, Pagination } from 'antd';
 import { useEffect, useMemo, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import { SearchField } from './controls';
+import { t } from './i18n';
 import { cx } from './primitives';
 import type { Tone } from './primitives';
 
@@ -61,7 +62,7 @@ export function Dataset<T>({
   columns,
   rowKey,
   searchText,
-  searchPlaceholder = 'Поиск по строкам…',
+  searchPlaceholder = t('ui.dataset.searchPlaceholder'),
   initialSort,
   groupBy,
   groupLabel,
@@ -69,7 +70,7 @@ export function Dataset<T>({
   caption,
   toolbarExtra,
   onRowClick,
-  empty = 'Ничего не найдено',
+  empty = t('ui.dataset.empty'),
   dense = false,
   className,
 }: DatasetProps<T>) {
@@ -148,13 +149,13 @@ export function Dataset<T>({
     <div className={cx('dk-dataset', dense && 'is-dense', className)}>
       <div className="dk-dataset-toolbar">
         <div className="dk-dataset-search">
-          {searchText && <SearchField value={query} onChange={setQuery} placeholder={searchPlaceholder} ariaLabel="Поиск по датасету" />}
+          {searchText && <SearchField value={query} onChange={setQuery} placeholder={searchPlaceholder} ariaLabel={t('ui.dataset.searchAria')} />}
         </div>
         <div className="dk-dataset-toolbar-meta">
           {caption && <span className="dk-dataset-caption">{caption}</span>}
           {toolbarExtra}
           <details className="dk-dataset-columns">
-            <summary><UnorderedListOutlined /> Колонки</summary>
+            <summary><UnorderedListOutlined /> {t('ui.dataset.columns')}</summary>
             <div className="dk-dataset-columns-menu">
               {columns.map((column) => (
                 <label key={column.key} className="dk-dataset-column-toggle">
@@ -231,12 +232,12 @@ export function Dataset<T>({
 
       {pageSize && filtered.length > pageSize && (
         <div className="dk-dataset-foot">
-          <span>Строки {(safePage - 1) * pageSize + 1}–{Math.min(filtered.length, safePage * pageSize)} из {filtered.length}</span>
+          <span>{t('ui.dataset.range', { from: (safePage - 1) * pageSize + 1, to: Math.min(filtered.length, safePage * pageSize), total: filtered.length })}</span>
           <Pagination size="small" current={safePage} pageSize={pageSize} total={filtered.length} showSizeChanger={false} onChange={setPage} />
         </div>
       )}
       {pageSize && filtered.length <= pageSize && filtered.length > 0 && (
-        <div className="dk-dataset-foot"><span>{filtered.length === rows.length ? `Всего строк: ${rows.length}` : `Найдено: ${filtered.length} из ${rows.length}`}</span><span>по {pageSize} на странице</span></div>
+        <div className="dk-dataset-foot"><span>{filtered.length === rows.length ? t('ui.dataset.total', { count: rows.length }) : t('ui.dataset.found', { found: filtered.length, total: rows.length })}</span><span>{t('ui.dataset.perPage', { count: pageSize })}</span></div>
       )}
     </div>
   );
@@ -277,8 +278,8 @@ export function KanbanBoard<T>({
   renderCard,
   onMove,
   searchText,
-  searchPlaceholder = 'Поиск по карточкам…',
-  emptyColumn = 'Перетащите карточку сюда',
+  searchPlaceholder = t('ui.kanban.searchPlaceholder'),
+  emptyColumn = t('ui.kanban.emptyColumn'),
   className,
 }: KanbanBoardProps<T>) {
   const [query, setQuery] = useState('');
@@ -301,8 +302,8 @@ export function KanbanBoard<T>({
     <div className={cx('dk-kanban', className)}>
       {searchText && (
         <div className="dk-kanban-toolbar">
-          <SearchField value={query} onChange={setQuery} placeholder={searchPlaceholder} ariaLabel="Поиск по канбану" />
-          <span>{visible.length} {visible.length === 1 ? 'карточка' : visible.length < 5 ? 'карточки' : 'карточек'}</span>
+          <SearchField value={query} onChange={setQuery} placeholder={searchPlaceholder} ariaLabel={t('ui.kanban.searchAria')} />
+          <span>{t(visible.length === 1 ? 'ui.kanban.count.one' : visible.length < 5 ? 'ui.kanban.count.few' : 'ui.kanban.count.many', { count: visible.length })}</span>
         </div>
       )}
       <div className="dk-kanban-board" style={{ ['--dk-kanban-columns' as string]: columns.length }}>
@@ -349,8 +350,8 @@ export function KanbanBoard<T>({
                       {renderCard(item)}
                       {onMove && (
                         <label className="dk-kanban-move">
-                          <span className="dk-sr-only">Переместить карточку</span>
-                          <select value={column.id} onChange={(event) => move(key, event.target.value)} aria-label={`Переместить карточку ${key}`}>
+                          <span className="dk-sr-only">{t('ui.kanban.moveCard')}</span>
+                          <select value={column.id} onChange={(event) => move(key, event.target.value)} aria-label={t('ui.kanban.moveCardAria', { key })}>
                             {columns.map((option) => <option key={option.id} value={option.id}>{typeof option.title === 'string' ? option.title : option.id}</option>)}
                           </select>
                         </label>
@@ -408,7 +409,7 @@ function fmtTick(time: number): string {
  * draws a "today" line and works on narrow screens via horizontal scrolling.
  * Inspired by Atlas's TaskGantt, without its router/domain dependencies.
  */
-export function GanttChart<T extends GanttItem>({ items, onItemClick, today, empty = 'Нет задач для отображения', className }: GanttProps<T>) {
+export function GanttChart<T extends GanttItem>({ items, onItemClick, today, empty = t('ui.gantt.empty'), className }: GanttProps<T>) {
   const normalized = items
     .map((item) => ({ item, start: toTime(item.start), end: toTime(item.end) }))
     .filter((entry) => Number.isFinite(entry.start) && Number.isFinite(entry.end))
@@ -433,7 +434,7 @@ export function GanttChart<T extends GanttItem>({ items, onItemClick, today, emp
       <div className="dk-gantt-scroll">
         <div className="dk-gantt-grid">
           <div className="dk-gantt-head">
-            <div className="dk-gantt-head-name"><ClockCircleOutlined /> Задача</div>
+            <div className="dk-gantt-head-name"><ClockCircleOutlined /> {t('ui.gantt.task')}</div>
             <div className="dk-gantt-head-track" aria-hidden="true">
               {ticks.map((tick) => (
                 <span key={tick} className="dk-gantt-tick" style={{ left: `${pct(tick)}%` }}>{fmtTick(tick)}</span>
@@ -451,7 +452,7 @@ export function GanttChart<T extends GanttItem>({ items, onItemClick, today, emp
                 </button>
                 <div className="dk-gantt-track">
                   {ticks.map((tick, index) => <i key={tick} className="dk-gantt-gridline" style={{ left: `${(index / 5) * 100}%` }} />)}
-                  {todayVisible && <i className="dk-gantt-today" style={{ left: `${pct(todayTime)}%` }}>{rowIndex === 0 && <em>сегодня</em>}</i>}
+                  {todayVisible && <i className="dk-gantt-today" style={{ left: `${pct(todayTime)}%` }}>{rowIndex === 0 && <em>{t('ui.gantt.today')}</em>}</i>}
                   <button
                     type="button"
                     className="dk-gantt-bar"

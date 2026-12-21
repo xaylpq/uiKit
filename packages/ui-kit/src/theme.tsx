@@ -9,9 +9,14 @@ import {
   Switch,
   theme as antdTheme,
 } from 'antd';
+import { BgColorsOutlined } from '@ant-design/icons';
 import ruRU from 'antd/locale/ru_RU.js';
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
+import { t } from './i18n';
+import { Drawer } from './overlays';
+import type { DrawerProps } from './overlays';
+import { cx } from './primitives';
 
 export type ThemeMode = 'light' | 'dark' | 'system';
 export type BackgroundPreset = 'aurora' | 'lagoon' | 'dusk' | 'paper' | 'image' | 'none';
@@ -31,7 +36,7 @@ export interface ThemePrefs {
 }
 
 export const FONT_STACK =
-  '"Segoe UI Variable", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  '"Onest Variable", "Onest", "Segoe UI Variable", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
 
 export const ACCENT_PRESETS = [
   '#5b5ce6',
@@ -58,18 +63,18 @@ export const DEFAULT_THEME: ThemePrefs = {
 };
 
 export const GLASS_PRESETS = [
-  { label: 'Прозрачное', opacity: 40, blur: 20, saturation: 150 },
-  { label: 'Матовое', opacity: 64, blur: 30, saturation: 175 },
-  { label: 'Плотное', opacity: 84, blur: 20, saturation: 140 },
+  { label: t('ui.theme.glass.clear'), opacity: 40, blur: 20, saturation: 150 },
+  { label: t('ui.theme.glass.frosted'), opacity: 64, blur: 30, saturation: 175 },
+  { label: t('ui.theme.glass.dense'), opacity: 84, blur: 20, saturation: 140 },
 ] as const;
 
 export const BACKGROUNDS: { value: BackgroundPreset; label: string; hint: string }[] = [
-  { value: 'aurora', label: 'Аврора', hint: 'сирень · небо · персик' },
-  { value: 'lagoon', label: 'Лагуна', hint: 'бирюза · мята · песок' },
-  { value: 'dusk', label: 'Сумерки', hint: 'индиго · закат' },
-  { value: 'paper', label: 'Бумага', hint: 'тёплый свет · сетка' },
-  { value: 'image', label: 'Фотография', hint: 'своя картинка' },
-  { value: 'none', label: 'Без фона', hint: 'чистая тема' },
+  { value: 'aurora', label: t('ui.theme.background.aurora.label'), hint: t('ui.theme.background.aurora.hint') },
+  { value: 'lagoon', label: t('ui.theme.background.lagoon.label'), hint: t('ui.theme.background.lagoon.hint') },
+  { value: 'dusk', label: t('ui.theme.background.dusk.label'), hint: t('ui.theme.background.dusk.hint') },
+  { value: 'paper', label: t('ui.theme.background.paper.label'), hint: t('ui.theme.background.paper.hint') },
+  { value: 'image', label: t('ui.theme.background.image.label'), hint: t('ui.theme.background.image.hint') },
+  { value: 'none', label: t('ui.theme.background.none.label'), hint: t('ui.theme.background.none.hint') },
 ];
 
 const STORAGE_KEY = 'devkit.uikit.theme.v1';
@@ -264,7 +269,9 @@ export function ThemeProvider({
         colorBorder: 'var(--dk-border)',
         colorBorderSecondary: 'var(--dk-border)',
         colorBgContainer: 'var(--dk-glass-bg-strong)',
-        colorBgElevated: 'var(--dk-glass-bg-strong)',
+        // Floating AntD surfaces (menus, popovers, dialogs, drawers) must be
+        // fully opaque: glass is reserved for page panels.
+        colorBgElevated: 'var(--dk-surface)',
         colorBgLayout: 'transparent',
         colorFillAlter: dark ? 'rgba(255,255,255,0.045)' : 'rgba(255,255,255,0.34)',
         borderRadius: Math.min(18, Math.max(8, Math.round(prefs.radius * 0.56))),
@@ -277,12 +284,30 @@ export function ThemeProvider({
       components: {
         Button: { fontWeight: 600, primaryShadow: 'none', defaultShadow: 'none' },
         Layout: { headerBg: 'transparent', siderBg: 'transparent', bodyBg: 'transparent', footerBg: 'transparent' },
+        Select: {
+          colorBgElevated: 'var(--dk-surface)',
+          optionSelectedBg: 'var(--dk-accent-soft)',
+          optionActiveBg: 'var(--dk-accent-soft)',
+        },
+        Dropdown: { colorBgElevated: 'var(--dk-surface)' },
+        Popover: { colorBgElevated: 'var(--dk-surface)' },
+        Popconfirm: { colorBgElevated: 'var(--dk-surface)' },
+        Tooltip: {
+          colorBgSpotlight: 'var(--dk-surface-3)',
+          colorTextLightSolid: 'var(--dk-text)',
+        },
+        Menu: { popupBg: 'var(--dk-surface)', subMenuItemBg: 'transparent' },
+        DatePicker: { colorBgElevated: 'var(--dk-surface)' },
+        ColorPicker: { colorBgElevated: 'var(--dk-surface)' },
+        Cascader: { colorBgElevated: 'var(--dk-surface)' },
+        TreeSelect: { colorBgElevated: 'var(--dk-surface)' },
+        Mentions: { colorBgElevated: 'var(--dk-surface)' },
         Modal: {
-          contentBg: 'var(--dk-glass-bg-strong)',
+          contentBg: 'var(--dk-surface)',
           headerBg: 'transparent',
           titleColor: dark ? '#f1f4ff' : '#1a1d2b',
         },
-        Drawer: { colorBgElevated: 'var(--dk-glass-bg-strong)' },
+        Drawer: { colorBgElevated: 'var(--dk-surface)' },
         Table: {
           headerBg: dark ? 'rgba(255,255,255,0.045)' : 'rgba(255,255,255,0.35)',
           rowHoverBg: dark ? 'rgba(255,255,255,0.055)' : 'rgba(255,255,255,0.48)',
@@ -325,9 +350,9 @@ export function ThemeModeSwitch() {
       block
       value={prefs.mode}
       options={[
-        { value: 'light', label: 'Светлая' },
-        { value: 'dark', label: 'Тёмная' },
-        { value: 'system', label: 'Системная' },
+        { value: 'light', label: t('ui.theme.mode.light') },
+        { value: 'dark', label: t('ui.theme.mode.dark') },
+        { value: 'system', label: t('ui.theme.mode.system') },
       ]}
       onChange={(mode) => setPrefs({ ...prefs, mode: mode as ThemeMode })}
     />
@@ -383,7 +408,7 @@ export function ThemeStudio({ compact = false }: { compact?: boolean }) {
   const applyImage = () => {
     const value = imageUrl.trim();
     if (!/^(https?:\/\/|\/|data:image\/|blob:)/i.test(value)) {
-      setImageError('Нужен http(s)-адрес, путь от корня или data:image.');
+      setImageError(t('ui.theme.imageInvalidUrl'));
       return;
     }
     setImageError('');
@@ -393,11 +418,11 @@ export function ThemeStudio({ compact = false }: { compact?: boolean }) {
   const uploadImage = (file: File | undefined) => {
     if (!file) return;
     if (!file.type.startsWith('image/')) {
-      setImageError('Выберите файл изображения.');
+      setImageError(t('ui.theme.imageInvalidFile'));
       return;
     }
     if (file.size > 6 * 1024 * 1024) {
-      setImageError('До 6 МБ — иначе браузер не сохранит картинку локально.');
+      setImageError(t('ui.theme.imageTooLarge'));
       return;
     }
     const reader = new FileReader();
@@ -412,12 +437,12 @@ export function ThemeStudio({ compact = false }: { compact?: boolean }) {
   return (
     <div className={`dk-studio ${compact ? 'is-compact' : ''}`}>
       <section className="dk-studio-section">
-        <div className="dk-studio-label">Режим темы</div>
+        <div className="dk-studio-label">{t('ui.theme.modeSection')}</div>
         <ThemeModeSwitch />
       </section>
 
       <section className="dk-studio-section">
-        <div className="dk-studio-label">Акцент</div>
+        <div className="dk-studio-label">{t('ui.theme.accentSection')}</div>
         <div className="dk-swatches">
           {ACCENT_PRESETS.map((color) => (
             <button
@@ -425,7 +450,7 @@ export function ThemeStudio({ compact = false }: { compact?: boolean }) {
               type="button"
               className={`dk-swatch ${prefs.accent.toLowerCase() === color ? 'is-active' : ''}`}
               style={{ background: color }}
-              aria-label={`Акцент ${color}`}
+              aria-label={t('ui.theme.accentSwatchAria', { color })}
               aria-pressed={prefs.accent.toLowerCase() === color}
               onClick={() => update({ accent: color })}
             />
@@ -439,7 +464,7 @@ export function ThemeStudio({ compact = false }: { compact?: boolean }) {
       </section>
 
       <section className="dk-studio-section">
-        <div className="dk-studio-label">Стекло</div>
+        <div className="dk-studio-label">{t('ui.theme.glassSection')}</div>
         <div className="dk-glass-presets">
           {GLASS_PRESETS.map((preset) => {
             const active = prefs.opacity === preset.opacity && prefs.blur === preset.blur && prefs.saturation === preset.saturation;
@@ -456,19 +481,19 @@ export function ThemeStudio({ compact = false }: { compact?: boolean }) {
           })}
         </div>
         <div className="dk-slider-grid">
-          <TokenSlider label="Размытие" value={prefs.blur} min={0} max={48} suffix=" px" onChange={(blur) => update({ blur })} />
-          <TokenSlider label="Насыщенность" value={prefs.saturation} min={100} max={240} suffix="%" onChange={(saturation) => update({ saturation })} />
-          <TokenSlider label="Плотность" value={prefs.opacity} min={24} max={96} suffix="%" onChange={(opacity) => update({ opacity })} />
-          <TokenSlider label="Скругление" value={prefs.radius} min={8} max={32} suffix=" px" onChange={(radius) => update({ radius })} />
+          <TokenSlider label={t('ui.theme.blur')} value={prefs.blur} min={0} max={48} suffix=" px" onChange={(blur) => update({ blur })} />
+          <TokenSlider label={t('ui.theme.saturation')} value={prefs.saturation} min={100} max={240} suffix="%" onChange={(saturation) => update({ saturation })} />
+          <TokenSlider label={t('ui.theme.opacity')} value={prefs.opacity} min={24} max={96} suffix="%" onChange={(opacity) => update({ opacity })} />
+          <TokenSlider label={t('ui.theme.radius')} value={prefs.radius} min={8} max={32} suffix=" px" onChange={(radius) => update({ radius })} />
         </div>
         <div className="dk-switch-row">
-          <span><strong>Живые эффекты</strong><small>плавные переходы и движение фона</small></span>
-          <Switch checked={prefs.effects} onChange={(effects) => update({ effects })} aria-label="Живые эффекты" />
+          <span><strong>{t('ui.theme.effects')}</strong><small>{t('ui.theme.effectsHint')}</small></span>
+          <Switch checked={prefs.effects} onChange={(effects) => update({ effects })} aria-label={t('ui.theme.effects')} />
         </div>
       </section>
 
       <section className="dk-studio-section">
-        <div className="dk-studio-label">Фон приложения</div>
+        <div className="dk-studio-label">{t('ui.theme.backgroundSection')}</div>
         <div className="dk-bg-grid">
           {BACKGROUNDS.map((background) => (
             <button
@@ -495,17 +520,17 @@ export function ThemeStudio({ compact = false }: { compact?: boolean }) {
           ))}
         </div>
         <div className="dk-image-controls">
-          <div className="dk-studio-label dk-label-inner">Своя картинка</div>
+          <div className="dk-studio-label dk-label-inner">{t('ui.theme.customImage')}</div>
           <div className="dk-url-row">
             <Input
               value={imageUrl}
               onChange={(event) => setImageUrl(event.target.value)}
               onPressEnter={applyImage}
-              placeholder="https://… или /backgrounds/photo.webp"
-              aria-label="Адрес фонового изображения"
+              placeholder={t('ui.theme.imagePlaceholder')}
+              aria-label={t('ui.theme.imageUrlAria')}
               status={imageError ? 'error' : undefined}
             />
-            <AntButton onClick={applyImage}>Применить</AntButton>
+            <AntButton onClick={applyImage}>{t('ui.theme.imageApply')}</AntButton>
           </div>
           <div className="dk-upload-row">
             <label className="dk-file-button">
@@ -517,22 +542,43 @@ export function ThemeStudio({ compact = false }: { compact?: boolean }) {
                   event.currentTarget.value = '';
                 }}
               />
-              Загрузить файл
+              {t('ui.theme.imageUpload')}
             </label>
-            <span>{prefs.backgroundImage?.startsWith('data:') ? 'своя картинка · локально' : 'картинка ещё не загружена'}</span>
+            <span>{prefs.backgroundImage?.startsWith('data:') ? t('ui.theme.imageLocal') : t('ui.theme.imageNotLoaded')}</span>
           </div>
           {imageError && <div className="dk-field-error" role="alert">{imageError}</div>}
           <div className="dk-slider-grid dk-slider-grid-image">
-            <TokenSlider label="Затемнение" value={prefs.scrim} min={0} max={80} suffix="%" onChange={(scrim) => update({ scrim })} />
-            <TokenSlider label="Размытие фото" value={prefs.imageBlur} min={0} max={20} suffix=" px" onChange={(imageBlur) => update({ imageBlur })} />
+            <TokenSlider label={t('ui.theme.scrim')} value={prefs.scrim} min={0} max={80} suffix="%" onChange={(scrim) => update({ scrim })} />
+            <TokenSlider label={t('ui.theme.imageBlur')} value={prefs.imageBlur} min={0} max={20} suffix=" px" onChange={(imageBlur) => update({ imageBlur })} />
           </div>
         </div>
       </section>
 
       <div className="dk-studio-foot">
-        <span>Настройки живут в localStorage</span>
-        <AntButton size="small" onClick={resetTheme}>Сбросить</AntButton>
+        <span>{t('ui.theme.footerNote')}</span>
+        <AntButton size="small" onClick={resetTheme}>{t('ui.theme.reset')}</AntButton>
       </div>
     </div>
+  );
+}
+
+export interface ThemeStudioDrawerProps extends Omit<DrawerProps, 'children'> {
+  compact?: boolean;
+}
+
+/**
+ * Theme Studio hosted in the kit's opaque Drawer. The width follows the
+ * Drawer default (90% of the viewport); pass `width` to pin a fixed size.
+ * `ThemeStudio` itself stays available for inline use (see the Theme page).
+ */
+export function ThemeStudioDrawer({ compact = false, className, title, ...rest }: ThemeStudioDrawerProps) {
+  return (
+    <Drawer
+      {...rest}
+      title={title ?? <span className="dk-drawer-title"><BgColorsOutlined /> {t('ui.theme.drawerTitle')}</span>}
+      className={cx('dk-theme-drawer', className)}
+    >
+      <ThemeStudio compact={compact} />
+    </Drawer>
   );
 }
