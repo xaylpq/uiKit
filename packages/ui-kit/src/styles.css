@@ -99,11 +99,11 @@
   --dk-accent: #5b5ce6;
   --dk-accent-contrast: #ffffff;
   --dk-radius: 22px;
-  --dk-blur: 30px;
+  --dk-blur: 18px;
   --dk-saturate: 175%;
-  --dk-glass-bg: rgba(255, 255, 255, 0.64);
-  --dk-glass-bg-strong: rgba(255, 255, 255, 0.84);
-  --dk-glass-bg-soft: rgba(255, 255, 255, 0.42);
+  --dk-glass-bg: rgba(255, 255, 255, 0.82);
+  --dk-glass-bg-strong: rgba(255, 255, 255, 0.94);
+  --dk-glass-bg-soft: rgba(255, 255, 255, 0.66);
   --dk-glass-border: rgba(255, 255, 255, 0.72);
   --dk-border: rgba(28, 35, 65, 0.075);
   --dk-border-strong: rgba(28, 35, 65, 0.13);
@@ -143,6 +143,27 @@
   --dk-font: "Onest Variable", "Onest", "Segoe UI Variable", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --dk-font-mono: "JetBrains Mono Variable", "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, monospace;
   --dk-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Calm data-first scale (T-45E77C86). Prefer these over raw px in app CSS. */
+  --dk-fs-xs: 11px;
+  --dk-fs-sm: 12px;
+  --dk-fs-body: 13.5px;
+  --dk-fs-md: 15px;
+  --dk-fs-lg: 18px;
+  --dk-fs-h2: 22px;
+  --dk-fs-h1: clamp(28px, 2.6vw, 36px);
+  --dk-lh-tight: 1.25;
+  --dk-lh-body: 1.55;
+  --dk-space-1: 4px;
+  --dk-space-2: 8px;
+  --dk-space-3: 12px;
+  --dk-space-4: 16px;
+  --dk-space-5: 24px;
+  --dk-space-6: 32px;
+  --dk-radius-sm: 10px;
+  --dk-radius-md: 14px;
+  --dk-radius-lg: 18px;
+  --dk-radius-xl: 24px;
+  --dk-focus-ring: 0 0 0 2px var(--dk-bg-canvas), 0 0 0 4px var(--dk-accent);
   color-scheme: light;
 }
 
