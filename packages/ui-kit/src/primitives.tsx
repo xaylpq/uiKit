@@ -1,5 +1,6 @@
 import { CheckCircleOutlined, CloseCircleOutlined, InfoCircleOutlined, WarningOutlined } from '@ant-design/icons';
 import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from 'react';
+import { t } from './i18n';
 
 export type Tone = 'ok' | 'warn' | 'danger' | 'info' | 'neutral' | 'violet' | 'teal' | 'amber' | 'pink' | 'green' | 'blue';
 
@@ -194,7 +195,7 @@ export function Avatar({
   );
 }
 
-export function Spinner({ label = 'Загрузка…' }: { label?: string }) {
+export function Spinner({ label = t('ui.spinner.loading') }: { label?: string }) {
   return (
     <span className="dk-loading" role="status">
       <span className="dk-spinner dk-spinner-lg" aria-hidden="true" />

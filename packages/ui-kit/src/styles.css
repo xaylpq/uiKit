@@ -1166,3 +1166,31 @@ button.dk-evidence-tile { cursor: pointer; }
   .dk-decision-actions { justify-content: flex-end; }
   .dk-bg-grid { grid-template-columns: 1fr; }
 }
+
+/* Touch targets for overlay controls (UIUX accessibility pass, T-45E77C86) */
+@media (pointer: coarse) {
+  .ant-modal-close,
+  .ant-drawer-close {
+    width: 44px;
+    height: 44px;
+    top: 8px;
+    right: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ant-modal-close-x,
+  .ant-drawer-close .anticon {
+    font-size: 18px;
+    line-height: 1;
+  }
+  .dk-btn { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

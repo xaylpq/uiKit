@@ -107,3 +107,6 @@ export type { SelectOption } from './controls';
 
 export { Dataset, GanttChart, KanbanBoard } from './data';
 export type { DatasetColumn, DatasetProps, GanttItem, GanttProps, KanbanBoardProps, KanbanColumn } from './data';
+
+export { getLocale, ru, setLocale, t } from './i18n';
+export type { Locale, MessageKey } from './i18n';
