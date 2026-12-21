@@ -9,9 +9,13 @@ import {
   Switch,
   theme as antdTheme,
 } from 'antd';
+import { BgColorsOutlined } from '@ant-design/icons';
 import ruRU from 'antd/locale/ru_RU.js';
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
+import { Drawer } from './overlays';
+import type { DrawerProps } from './overlays';
+import { cx } from './primitives';
 
 export type ThemeMode = 'light' | 'dark' | 'system';
 export type BackgroundPreset = 'aurora' | 'lagoon' | 'dusk' | 'paper' | 'image' | 'none';
@@ -31,7 +35,7 @@ export interface ThemePrefs {
 }
 
 export const FONT_STACK =
-  '"Segoe UI Variable", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  '"Onest Variable", "Onest", "Segoe UI Variable", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
 
 export const ACCENT_PRESETS = [
   '#5b5ce6',
@@ -264,7 +268,9 @@ export function ThemeProvider({
         colorBorder: 'var(--dk-border)',
         colorBorderSecondary: 'var(--dk-border)',
         colorBgContainer: 'var(--dk-glass-bg-strong)',
-        colorBgElevated: 'var(--dk-glass-bg-strong)',
+        // Floating AntD surfaces (menus, popovers, dialogs, drawers) must be
+        // fully opaque: glass is reserved for page panels.
+        colorBgElevated: 'var(--dk-surface)',
         colorBgLayout: 'transparent',
         colorFillAlter: dark ? 'rgba(255,255,255,0.045)' : 'rgba(255,255,255,0.34)',
         borderRadius: Math.min(18, Math.max(8, Math.round(prefs.radius * 0.56))),
@@ -277,12 +283,30 @@ export function ThemeProvider({
       components: {
         Button: { fontWeight: 600, primaryShadow: 'none', defaultShadow: 'none' },
         Layout: { headerBg: 'transparent', siderBg: 'transparent', bodyBg: 'transparent', footerBg: 'transparent' },
+        Select: {
+          colorBgElevated: 'var(--dk-surface)',
+          optionSelectedBg: 'var(--dk-accent-soft)',
+          optionActiveBg: 'var(--dk-accent-soft)',
+        },
+        Dropdown: { colorBgElevated: 'var(--dk-surface)' },
+        Popover: { colorBgElevated: 'var(--dk-surface)' },
+        Popconfirm: { colorBgElevated: 'var(--dk-surface)' },
+        Tooltip: {
+          colorBgSpotlight: 'var(--dk-surface-3)',
+          colorTextLightSolid: 'var(--dk-text)',
+        },
+        Menu: { popupBg: 'var(--dk-surface)', subMenuItemBg: 'transparent' },
+        DatePicker: { colorBgElevated: 'var(--dk-surface)' },
+        ColorPicker: { colorBgElevated: 'var(--dk-surface)' },
+        Cascader: { colorBgElevated: 'var(--dk-surface)' },
+        TreeSelect: { colorBgElevated: 'var(--dk-surface)' },
+        Mentions: { colorBgElevated: 'var(--dk-surface)' },
         Modal: {
-          contentBg: 'var(--dk-glass-bg-strong)',
+          contentBg: 'var(--dk-surface)',
           headerBg: 'transparent',
           titleColor: dark ? '#f1f4ff' : '#1a1d2b',
         },
-        Drawer: { colorBgElevated: 'var(--dk-glass-bg-strong)' },
+        Drawer: { colorBgElevated: 'var(--dk-surface)' },
         Table: {
           headerBg: dark ? 'rgba(255,255,255,0.045)' : 'rgba(255,255,255,0.35)',
           rowHoverBg: dark ? 'rgba(255,255,255,0.055)' : 'rgba(255,255,255,0.48)',
@@ -534,5 +558,26 @@ export function ThemeStudio({ compact = false }: { compact?: boolean }) {
         <AntButton size="small" onClick={resetTheme}>Сбросить</AntButton>
       </div>
     </div>
+  );
+}
+
+export interface ThemeStudioDrawerProps extends Omit<DrawerProps, 'children'> {
+  compact?: boolean;
+}
+
+/**
+ * Theme Studio hosted in the kit's opaque Drawer. The width follows the
+ * Drawer default (90% of the viewport); pass `width` to pin a fixed size.
+ * `ThemeStudio` itself stays available for inline use (see the Theme page).
+ */
+export function ThemeStudioDrawer({ compact = false, className, title, ...rest }: ThemeStudioDrawerProps) {
+  return (
+    <Drawer
+      {...rest}
+      title={title ?? <span className="dk-drawer-title"><BgColorsOutlined /> Тема и фон</span>}
+      className={cx('dk-theme-drawer', className)}
+    >
+      <ThemeStudio compact={compact} />
+    </Drawer>
   );
 }

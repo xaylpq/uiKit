@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 5181",
     "typecheck": "tsc --noEmit",
-    "test:ui": "node scripts/smoke.mjs"
+    "test:ui": "node scripts/smoke.mjs",
+    "test:ux": "node scripts/verify-ux.mjs"
   },
   "dependencies": {
     "@ant-design/icons": "6.3.4",

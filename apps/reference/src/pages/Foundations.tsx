@@ -107,7 +107,7 @@ export function Foundations() {
             <div><span>Body · 13 / 1.6</span><p>Интерфейс не спорит с содержанием: крупные заголовки задают ритм, а подписи и метаданные остаются тихими.</p></div>
             <div><span>Label · 10 / uppercase</span><b className="found-label-example">Требует вашего решения</b></div>
           </div>
-          <div className="found-font-stack"><span>--dk-font</span><code>Segoe UI Variable · SF Pro · system-ui</code></div>
+          <div className="found-font-stack"><span>--dk-font</span><code>Onest Variable · self-hosted woff2 · system-ui</code></div>
         </GlassPanel>
 
         <GlassPanel padding="md" className="found-card">

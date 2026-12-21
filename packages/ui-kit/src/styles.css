@@ -1,8 +1,97 @@
-/*
- * @xaylpq/ui-kit — liquid glass layer.
+﻿/*
+ * @xaylpq/ui-kit вЂ” liquid glass layer.
  * Extracted and evolved from atlas / atlas-personal (theme tokens, glass
  * surfaces, controls, badges) and the approved Devkit Owner Console prototype.
  */
+
+/* ---------- Self-hosted webfonts ----------
+ * Onest Variable (UI, 100вЂ“900) and JetBrains Mono Variable (mono, 100вЂ“800),
+ * both SIL Open Font License 1.1. Files are vendored from the
+ * @fontsource-variable/* packages (see ./fonts/LICENSE-*.txt) and emitted by
+ * Vite as hashed assets, so there is no CDN or runtime network dependency.
+ * Only Cyrillic and Latin subsets are bundled; the browser fetches a subset
+ * only when the page actually contains glyphs from its unicode-range.
+ */
+
+/* Onest вЂ” Cyrillic Extended */
+@font-face {
+  font-family: "Onest Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("./fonts/onest-cyrillic-ext-wght-normal.woff2?no-inline") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+/* Onest вЂ” Cyrillic */
+@font-face {
+  font-family: "Onest Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("./fonts/onest-cyrillic-wght-normal.woff2?no-inline") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+/* Onest вЂ” Latin Extended */
+@font-face {
+  font-family: "Onest Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("./fonts/onest-latin-ext-wght-normal.woff2?no-inline") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Onest вЂ” Latin */
+@font-face {
+  font-family: "Onest Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("./fonts/onest-latin-wght-normal.woff2?no-inline") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* JetBrains Mono вЂ” Cyrillic Extended */
+@font-face {
+  font-family: "JetBrains Mono Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url("./fonts/jetbrains-mono-cyrillic-ext-wght-normal.woff2?no-inline") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+/* JetBrains Mono вЂ” Cyrillic */
+@font-face {
+  font-family: "JetBrains Mono Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url("./fonts/jetbrains-mono-cyrillic-wght-normal.woff2?no-inline") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+/* JetBrains Mono вЂ” Latin Extended */
+@font-face {
+  font-family: "JetBrains Mono Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url("./fonts/jetbrains-mono-latin-ext-wght-normal.woff2?no-inline") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* JetBrains Mono вЂ” Latin */
+@font-face {
+  font-family: "JetBrains Mono Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url("./fonts/jetbrains-mono-latin-wght-normal.woff2?no-inline") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -43,8 +132,16 @@
   --dk-pink-soft: #ffeaf2;
   --dk-track: rgba(24, 30, 55, 0.085);
   --dk-field-bg: rgba(255, 255, 255, 0.58);
-  --dk-font: "Segoe UI Variable", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --dk-font-mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  /* Solid surfaces for floating UI (menus, popovers, dialogs, drawers). Unlike
+     the glass tokens these are always 100% opaque, so content behind an
+     overlay never bleeds through and text contrast stays predictable. */
+  --dk-surface: #ffffff;
+  --dk-surface-2: #f4f6fc;
+  --dk-surface-3: #e9edf7;
+  --dk-overlay-border: rgba(28, 35, 65, 0.12);
+  --dk-overlay-shadow: 0 24px 60px -24px rgba(20, 25, 60, 0.36), 0 2px 8px rgba(20, 25, 60, 0.08);
+  --dk-font: "Onest Variable", "Onest", "Segoe UI Variable", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --dk-font-mono: "JetBrains Mono Variable", "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, monospace;
   --dk-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   color-scheme: light;
 }
@@ -74,6 +171,11 @@
   --dk-pink-soft: rgba(196, 78, 117, 0.2);
   --dk-track: rgba(255, 255, 255, 0.1);
   --dk-field-bg: rgba(12, 16, 32, 0.36);
+  --dk-surface: #171c2c;
+  --dk-surface-2: #1e2438;
+  --dk-surface-3: #283049;
+  --dk-overlay-border: rgba(255, 255, 255, 0.14);
+  --dk-overlay-shadow: 0 28px 70px -24px rgba(0, 4, 22, 0.86), 0 2px 10px rgba(0, 4, 22, 0.42);
   color-scheme: dark;
 }
 
@@ -829,18 +931,70 @@ button.dk-evidence-tile { cursor: pointer; }
 }
 :root[data-dk-theme] .ant-input-affix-wrapper > input.ant-input { background: transparent !important; }
 :root[data-dk-theme] .ant-input-textarea-show-count::after { color: var(--dk-text-3); }
+
+/* ---------- Solid overlay surfaces ----------
+ * Menus, popovers, date pickers and color pickers float above the page, so
+ * they must never inherit the glass alpha. Glass stays on page panels only.
+ * The !important flags are intentional: Ant Design injects its own runtime
+ * CSS-in-JS after this stylesheet, and overlay surfaces must win regardless
+ * of the chosen glass opacity/background or theme.
+ */
 :root[data-dk-theme] .ant-select-dropdown,
 :root[data-dk-theme] .ant-picker-dropdown .ant-picker-panel-container,
 :root[data-dk-theme] .ant-dropdown .ant-dropdown-menu,
+:root[data-dk-theme] .ant-dropdown-menu-submenu-popup > .ant-dropdown-menu,
+:root[data-dk-theme] .ant-menu-submenu-popup > .ant-menu,
+:root[data-dk-theme] .ant-popover .ant-popover-container,
 :root[data-dk-theme] .ant-popover .ant-popover-inner,
+:root[data-dk-theme] .ant-popconfirm .ant-popover-container,
+:root[data-dk-theme] .ant-popconfirm .ant-popover-inner,
+:root[data-dk-theme] .ant-cascader-dropdown .ant-cascader-menus,
 :root[data-dk-theme] .ant-color-picker-inner-content,
-:root[data-dk-theme] .ant-tooltip-inner {
-  border: 1px solid var(--dk-glass-border);
+:root[data-dk-theme] .ant-color-picker .ant-color-picker-inner-content {
+  border: 1px solid var(--dk-overlay-border);
   color: var(--dk-text);
-  background: var(--dk-glass-bg-strong);
-  box-shadow: var(--dk-glass-shadow);
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  background: var(--dk-surface) !important;
+  background-color: var(--dk-surface) !important;
+  box-shadow: var(--dk-overlay-shadow);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+/* Tooltips use the raised solid surface in both themes. The arrow colour is
+ * driven by the `colorBgSpotlight` component token in theme.tsx. */
+:root[data-dk-theme] .ant-tooltip .ant-tooltip-container,
+:root[data-dk-theme] .ant-tooltip-unique-container,
+:root[data-dk-theme] .ant-tooltip-inner {
+  border: 1px solid var(--dk-overlay-border);
+  color: var(--dk-text);
+  background: var(--dk-surface-3) !important;
+  background-color: var(--dk-surface-3) !important;
+  box-shadow: var(--dk-overlay-shadow);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+:root[data-dk-theme] .ant-select-dropdown {
+  border-radius: 14px;
+}
+:root[data-dk-theme] .ant-dropdown .ant-dropdown-menu {
+  border-radius: 14px;
+}
+:root[data-dk-theme] .ant-popover .ant-popover-container,
+:root[data-dk-theme] .ant-popconfirm .ant-popover-container {
+  border-radius: 14px;
+}
+:root[data-dk-theme] .ant-modal .ant-modal-container,
+:root[data-dk-theme] .ant-modal .ant-modal-content,
+:root[data-dk-theme] .ant-modal-confirm .ant-modal-container,
+:root[data-dk-theme] .ant-modal-confirm .ant-modal-content,
+:root[data-dk-theme] .ant-drawer .ant-drawer-content,
+:root[data-dk-theme] .ant-drawer .ant-drawer-section {
+  border: 1px solid var(--dk-overlay-border);
+  color: var(--dk-text);
+  background: var(--dk-surface) !important;
+  background-color: var(--dk-surface) !important;
+  box-shadow: var(--dk-overlay-shadow);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 :root[data-dk-theme] .ant-select-item { color: var(--dk-text-2); }
 :root[data-dk-theme] .ant-select-item-option-active:not(.ant-select-item-option-disabled) { background: var(--dk-accent-soft); }
@@ -869,25 +1023,81 @@ button.dk-evidence-tile { cursor: pointer; }
 :root[data-dk-theme] .ant-pagination-item-active a { color: var(--dk-accent); }
 
 :root[data-dk-theme] .ant-modal-mask,
-:root[data-dk-theme] .ant-drawer-mask { background: rgba(10, 14, 32, 0.35); backdrop-filter: blur(6px); }
+:root[data-dk-theme] .ant-drawer-mask {
+  background: rgba(10, 14, 32, 0.42);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
 :root[data-dk-theme] .ant-modal .ant-modal-content,
 :root[data-dk-theme] .ant-modal .ant-modal-container,
-:root[data-dk-theme] .ant-drawer .ant-drawer-content,
-:root[data-dk-theme] .ant-drawer .ant-drawer-section {
-  border: 1px solid var(--dk-glass-border);
+:root[data-dk-theme] .ant-modal-confirm .ant-modal-content,
+:root[data-dk-theme] .ant-modal-confirm .ant-modal-container {
   border-radius: var(--dk-radius);
-  color: var(--dk-text);
-  background: var(--dk-glass-bg-strong);
-  box-shadow: var(--dk-glass-shadow);
-  backdrop-filter: blur(36px) saturate(185%);
-  -webkit-backdrop-filter: blur(36px) saturate(185%);
 }
-:root[data-dk-theme] .ant-modal-header { background: transparent; }
-:root[data-dk-theme] .ant-drawer-header { border-color: var(--dk-border); }
-:root[data-dk-theme] .ant-drawer-title { color: var(--dk-text); }
+:root[data-dk-theme] .ant-modal-header,
+:root[data-dk-theme] .ant-modal-footer { background: transparent !important; }
 :root[data-dk-theme] .ant-modal-confirm-title,
 :root[data-dk-theme] .ant-modal-title,
 :root[data-dk-theme] .ant-modal-confirm-content { color: var(--dk-text); }
+:root[data-dk-theme] .ant-modal-close { color: var(--dk-text-2); }
+:root[data-dk-theme] .ant-modal-close:hover { color: var(--dk-text); background: var(--dk-surface-2); }
+
+/* Floating notices belong to the same solid overlay family as menus/dialogs. */
+:root[data-dk-theme] .ant-message-notice-content,
+:root[data-dk-theme] .ant-notification-notice {
+  border: 1px solid var(--dk-overlay-border);
+  border-radius: 14px;
+  color: var(--dk-text);
+  background: var(--dk-surface) !important;
+  box-shadow: var(--dk-overlay-shadow);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* ---------- Drawer ----------
+ * The ui-kit <Drawer> wrapper adds `.dk-drawer` on the AntD root and keeps
+ * the caller's className on the sliding section (AntD v6 places `className`
+ * on `.ant-drawer-section`, which is what existing `r-drawer` rules target).
+ * Raw AntD drawers inherit the solid `.ant-drawer-section` surface above.
+ * Override `--dk-drawer-radius` per instance (0 = full-bleed square sheet).
+ */
+:root[data-dk-theme] .dk-drawer { --dk-drawer-radius: var(--dk-radius); }
+:root[data-dk-theme] .dk-drawer .ant-drawer-section {
+  overflow: hidden;
+  border-radius: 0;
+}
+:root[data-dk-theme] .dk-drawer.ant-drawer-right .ant-drawer-section {
+  border-radius: var(--dk-drawer-radius) 0 0 var(--dk-drawer-radius);
+}
+:root[data-dk-theme] .dk-drawer.ant-drawer-left .ant-drawer-section {
+  border-radius: 0 var(--dk-drawer-radius) var(--dk-drawer-radius) 0;
+}
+:root[data-dk-theme] .dk-drawer.ant-drawer-top .ant-drawer-section {
+  border-radius: 0 0 var(--dk-drawer-radius) var(--dk-drawer-radius);
+}
+:root[data-dk-theme] .dk-drawer.ant-drawer-bottom .ant-drawer-section {
+  border-radius: var(--dk-drawer-radius) var(--dk-drawer-radius) 0 0;
+}
+:root[data-dk-theme] .dk-drawer .ant-drawer-header {
+  flex: none;
+  border-bottom: 1px solid var(--dk-border);
+  background: transparent;
+}
+:root[data-dk-theme] .dk-drawer .ant-drawer-title { color: var(--dk-text); }
+:root[data-dk-theme] .dk-drawer .ant-drawer-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: transparent;
+}
+:root[data-dk-theme] .dk-drawer .ant-drawer-footer {
+  flex: none;
+  border-top: 1px solid var(--dk-border);
+  background: transparent;
+}
+:root[data-dk-theme] .dk-drawer .ant-drawer-close { color: var(--dk-text-2); }
+:root[data-dk-theme] .dk-drawer .ant-drawer-close:hover { color: var(--dk-text); background: var(--dk-surface-2); }
 
 :root[data-dk-theme] .ant-table-wrapper .ant-table { color: var(--dk-text); background: transparent; }
 :root[data-dk-theme] .ant-table-wrapper .ant-table-thead > tr > th { border-color: var(--dk-border); color: var(--dk-text-3); font-size: 9px; font-weight: 650; letter-spacing: 0.055em; text-transform: uppercase; }
@@ -919,7 +1129,6 @@ button.dk-evidence-tile { cursor: pointer; }
 :root[data-dk-theme] .ant-watermark { color: transparent; }
 :root[data-dk-theme] .ant-float-btn { border-color: var(--dk-glass-border); color: var(--dk-text); background: var(--dk-glass-bg-strong); box-shadow: var(--dk-glass-shadow); backdrop-filter: blur(24px) saturate(170%); -webkit-backdrop-filter: blur(24px) saturate(170%); }
 :root[data-dk-theme] .ant-float-btn:hover { color: var(--dk-accent); background: var(--dk-glass-bg-strong); }
-:root[data-dk-theme] .ant-message-notice-content { border: 1px solid var(--dk-glass-border); border-radius: 14px; color: var(--dk-text); background: var(--dk-glass-bg-strong); box-shadow: var(--dk-glass-shadow); backdrop-filter: blur(24px) saturate(170%); -webkit-backdrop-filter: blur(24px) saturate(170%); }
 :root[data-dk-theme] .ant-splitter { color: var(--dk-text); background: transparent; }
 :root[data-dk-theme] .ant-splitter-bar .ant-splitter-bar-dragger::after { background: var(--dk-accent-soft); }
 :root[data-dk-theme] .ant-splitter-panel { background: transparent; }
