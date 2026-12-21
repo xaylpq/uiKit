@@ -1,0 +1,121 @@
+/* ---------- Solid overlay surfaces ----------
+ * Menus, popovers, date pickers and color pickers float above the page, so
+ * they must never inherit the glass alpha. Glass stays on page panels only.
+ * The !important flags are intentional: Ant Design injects its own runtime
+ * CSS-in-JS after this stylesheet, and overlay surfaces must win regardless
+ * of the chosen glass opacity/background or theme.
+ */
+:root[data-dk-theme] .ant-select-dropdown,
+:root[data-dk-theme] .ant-picker-dropdown .ant-picker-panel-container,
+:root[data-dk-theme] .ant-dropdown .ant-dropdown-menu,
+:root[data-dk-theme] .ant-dropdown-menu-submenu-popup > .ant-dropdown-menu,
+:root[data-dk-theme] .ant-menu-submenu-popup > .ant-menu,
+:root[data-dk-theme] .ant-popover .ant-popover-container,
+:root[data-dk-theme] .ant-popover .ant-popover-inner,
+:root[data-dk-theme] .ant-popconfirm .ant-popover-container,
+:root[data-dk-theme] .ant-popconfirm .ant-popover-inner,
+:root[data-dk-theme] .ant-cascader-dropdown .ant-cascader-menus,
+:root[data-dk-theme] .ant-color-picker-inner-content,
+:root[data-dk-theme] .ant-color-picker .ant-color-picker-inner-content {
+  border: 1px solid var(--dk-overlay-border);
+  color: var(--dk-text);
+  background: var(--dk-surface) !important;
+  background-color: var(--dk-surface) !important;
+  box-shadow: var(--dk-overlay-shadow);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+/* Tooltips use the raised solid surface in both themes. The arrow colour is
+ * driven by the `colorBgSpotlight` component token in theme.tsx. */
+:root[data-dk-theme] .ant-tooltip .ant-tooltip-container,
+:root[data-dk-theme] .ant-tooltip-unique-container,
+:root[data-dk-theme] .ant-tooltip-inner {
+  border: 1px solid var(--dk-overlay-border);
+  color: var(--dk-text);
+  background: var(--dk-surface-3) !important;
+  background-color: var(--dk-surface-3) !important;
+  box-shadow: var(--dk-overlay-shadow);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+:root[data-dk-theme] .ant-select-dropdown {
+  border-radius: 14px;
+}
+:root[data-dk-theme] .ant-dropdown .ant-dropdown-menu {
+  border-radius: 14px;
+}
+:root[data-dk-theme] .ant-popover .ant-popover-container,
+:root[data-dk-theme] .ant-popconfirm .ant-popover-container {
+  border-radius: 14px;
+}
+:root[data-dk-theme] .ant-modal .ant-modal-container,
+:root[data-dk-theme] .ant-modal .ant-modal-content,
+:root[data-dk-theme] .ant-modal-confirm .ant-modal-container,
+:root[data-dk-theme] .ant-modal-confirm .ant-modal-content,
+:root[data-dk-theme] .ant-drawer .ant-drawer-content,
+:root[data-dk-theme] .ant-drawer .ant-drawer-section {
+  border: 1px solid var(--dk-overlay-border);
+  color: var(--dk-text);
+  background: var(--dk-surface) !important;
+  background-color: var(--dk-surface) !important;
+  box-shadow: var(--dk-overlay-shadow);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+:root[data-dk-theme] .ant-select-item { color: var(--dk-text-2); }
+:root[data-dk-theme] .ant-select-item-option-active:not(.ant-select-item-option-disabled) { background: var(--dk-accent-soft); }
+:root[data-dk-theme] .ant-select-item-option-selected:not(.ant-select-item-option-disabled) { color: var(--dk-text); background: var(--dk-accent-soft); font-weight: 600; }
+:root[data-dk-theme] .ant-select-arrow,
+:root[data-dk-theme] .ant-input-prefix,
+:root[data-dk-theme] .ant-input-clear-icon { color: var(--dk-text-3); }
+:root[data-dk-theme] .ant-input-textarea textarea.ant-input { line-height: 1.55; }
+:root[data-dk-theme] .ant-input-data-count { color: var(--dk-text-3); }
+
+:root[data-dk-theme] .ant-checkbox-inner { border-color: var(--dk-border-strong); background: var(--dk-field-bg); }
+:root[data-dk-theme] .ant-checkbox-checked .ant-checkbox-inner { border-color: var(--dk-accent); background: var(--dk-accent); }
+:root[data-dk-theme] .ant-switch { background: var(--dk-track); }
+:root[data-dk-theme] .ant-switch-checked { background: var(--dk-accent); }
+:root[data-dk-theme] .ant-slider-rail { background: var(--dk-track); }
+:root[data-dk-theme] .ant-slider-track { background: var(--dk-accent); }
+:root[data-dk-theme] .ant-slider-handle::after { border-color: var(--dk-accent); background: var(--dk-glass-bg-strong); box-shadow: 0 2px 8px rgba(20, 25, 60, 0.18); }
+
+:root[data-dk-theme] .ant-segmented { color: var(--dk-text-2); }
+:root[data-dk-theme] .ant-segmented-item-selected { color: var(--dk-text); }
+:root[data-dk-theme] .ant-segmented-item:hover:not(.ant-segmented-item-selected) { color: var(--dk-text); }
+:root[data-dk-theme] .ant-pagination { color: var(--dk-text-2); }
+:root[data-dk-theme] .ant-pagination-item { border-color: var(--dk-border); background: transparent; }
+:root[data-dk-theme] .ant-pagination-item a { color: var(--dk-text-2); }
+:root[data-dk-theme] .ant-pagination-item-active { border-color: var(--dk-accent-line); background: var(--dk-accent-soft); }
+:root[data-dk-theme] .ant-pagination-item-active a { color: var(--dk-accent); }
+
+:root[data-dk-theme] .ant-modal-mask,
+:root[data-dk-theme] .ant-drawer-mask {
+  background: rgba(10, 14, 32, 0.42);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+:root[data-dk-theme] .ant-modal .ant-modal-content,
+:root[data-dk-theme] .ant-modal .ant-modal-container,
+:root[data-dk-theme] .ant-modal-confirm .ant-modal-content,
+:root[data-dk-theme] .ant-modal-confirm .ant-modal-container {
+  border-radius: var(--dk-radius);
+}
+:root[data-dk-theme] .ant-modal-header,
+:root[data-dk-theme] .ant-modal-footer { background: transparent !important; }
+:root[data-dk-theme] .ant-modal-confirm-title,
+:root[data-dk-theme] .ant-modal-title,
+:root[data-dk-theme] .ant-modal-confirm-content { color: var(--dk-text); }
+:root[data-dk-theme] .ant-modal-close { color: var(--dk-text-2); }
+:root[data-dk-theme] .ant-modal-close:hover { color: var(--dk-text); background: var(--dk-surface-2); }
+
+/* Floating notices belong to the same solid overlay family as menus/dialogs. */
+:root[data-dk-theme] .ant-message-notice-content,
+:root[data-dk-theme] .ant-notification-notice {
+  border: 1px solid var(--dk-overlay-border);
+  border-radius: 14px;
+  color: var(--dk-text);
+  background: var(--dk-surface) !important;
+  box-shadow: var(--dk-overlay-shadow);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}

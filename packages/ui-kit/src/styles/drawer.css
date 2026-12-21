@@ -1,0 +1,119 @@
+/* ---------- Drawer ----------
+ * The ui-kit <Drawer> wrapper adds `.dk-drawer` on the AntD root and keeps
+ * the caller's className on the sliding section (AntD v6 places `className`
+ * on `.ant-drawer-section`, which is what existing `r-drawer` rules target).
+ * Raw AntD drawers inherit the solid `.ant-drawer-section` surface above.
+ * Override `--dk-drawer-radius` per instance (0 = full-bleed square sheet).
+ */
+:root[data-dk-theme] .dk-drawer { --dk-drawer-radius: var(--dk-radius); }
+:root[data-dk-theme] .dk-drawer .ant-drawer-section {
+  overflow: hidden;
+  border-radius: 0;
+}
+:root[data-dk-theme] .dk-drawer.ant-drawer-right .ant-drawer-section {
+  border-radius: var(--dk-drawer-radius) 0 0 var(--dk-drawer-radius);
+}
+:root[data-dk-theme] .dk-drawer.ant-drawer-left .ant-drawer-section {
+  border-radius: 0 var(--dk-drawer-radius) var(--dk-drawer-radius) 0;
+}
+:root[data-dk-theme] .dk-drawer.ant-drawer-top .ant-drawer-section {
+  border-radius: 0 0 var(--dk-drawer-radius) var(--dk-drawer-radius);
+}
+:root[data-dk-theme] .dk-drawer.ant-drawer-bottom .ant-drawer-section {
+  border-radius: var(--dk-drawer-radius) var(--dk-drawer-radius) 0 0;
+}
+:root[data-dk-theme] .dk-drawer .ant-drawer-header {
+  flex: none;
+  border-bottom: 1px solid var(--dk-border);
+  background: transparent;
+}
+:root[data-dk-theme] .dk-drawer .ant-drawer-title { color: var(--dk-text); }
+:root[data-dk-theme] .dk-drawer .ant-drawer-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: transparent;
+}
+:root[data-dk-theme] .dk-drawer .ant-drawer-footer {
+  flex: none;
+  border-top: 1px solid var(--dk-border);
+  background: transparent;
+}
+:root[data-dk-theme] .dk-drawer .ant-drawer-close { color: var(--dk-text-2); }
+:root[data-dk-theme] .dk-drawer .ant-drawer-close:hover { color: var(--dk-text); background: var(--dk-surface-2); }
+
+:root[data-dk-theme] .ant-table-wrapper .ant-table { color: var(--dk-text); background: transparent; }
+:root[data-dk-theme] .ant-table-wrapper .ant-table-thead > tr > th { border-color: var(--dk-border); color: var(--dk-text-3); font-size: 11px; font-weight: 650; letter-spacing: 0.055em; text-transform: uppercase; }
+:root[data-dk-theme] .ant-table-wrapper .ant-table-tbody > tr > td { border-color: var(--dk-border); color: var(--dk-text-2); font-size: 11px; }
+:root[data-dk-theme] .ant-table-wrapper .ant-table-tbody > tr.ant-table-row:hover > td { background: var(--dk-glass-bg-soft) !important; }
+:root[data-dk-theme] .ant-tabs { color: var(--dk-text-2); }
+:root[data-dk-theme] .ant-tabs-tab:hover { color: var(--dk-text) !important; }
+:root[data-dk-theme] .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn { color: var(--dk-accent) !important; }
+:root[data-dk-theme] .ant-tabs-top > .ant-tabs-nav::before { border-color: var(--dk-border); }
+:root[data-dk-theme] .ant-collapse { border-color: var(--dk-border); background: transparent; }
+:root[data-dk-theme] .ant-collapse > .ant-collapse-item { border-color: var(--dk-border); }
+:root[data-dk-theme] .ant-collapse > .ant-collapse-item > .ant-collapse-header { color: var(--dk-text); }
+:root[data-dk-theme] .ant-collapse .ant-collapse-content { border-color: var(--dk-border); color: var(--dk-text-2); background: var(--dk-glass-bg-soft); }
+:root[data-dk-theme] .ant-tree { color: var(--dk-text-2); background: transparent; }
+:root[data-dk-theme] .ant-tree .ant-tree-node-content-wrapper:hover { background: var(--dk-accent-soft); }
+:root[data-dk-theme] .ant-layout { color: var(--dk-text); background: transparent; }
+:root[data-dk-theme] .ant-layout-header,
+:root[data-dk-theme] .ant-layout-sider,
+:root[data-dk-theme] .ant-layout-footer { color: var(--dk-text); }
+:root[data-dk-theme] .ant-divider { border-color: var(--dk-border); }
+:root[data-dk-theme] .ant-breadcrumb { color: var(--dk-text-3); font-size: 11px; }
+:root[data-dk-theme] .ant-breadcrumb a { color: var(--dk-text-2); }
+:root[data-dk-theme] .ant-anchor-wrapper { background: transparent; }
+:root[data-dk-theme] .ant-anchor-link-title { color: var(--dk-text-2); font-size: 11px; }
+:root[data-dk-theme] .ant-anchor-link-title-active { color: var(--dk-accent); }
+:root[data-dk-theme] .ant-anchor-ink::before { background: var(--dk-border); }
+:root[data-dk-theme] .ant-anchor-ink-ball { border-color: var(--dk-accent); background: var(--dk-accent); }
+:root[data-dk-theme] .ant-masonry { color: var(--dk-text); }
+:root[data-dk-theme] .ant-watermark { color: transparent; }
+:root[data-dk-theme] .ant-float-btn { border-color: var(--dk-glass-border); color: var(--dk-text); background: var(--dk-glass-bg-strong); box-shadow: var(--dk-glass-shadow); backdrop-filter: blur(24px) saturate(170%); -webkit-backdrop-filter: blur(24px) saturate(170%); }
+:root[data-dk-theme] .ant-float-btn:hover { color: var(--dk-accent); background: var(--dk-glass-bg-strong); }
+:root[data-dk-theme] .ant-splitter { color: var(--dk-text); background: transparent; }
+:root[data-dk-theme] .ant-splitter-bar .ant-splitter-bar-dragger::after { background: var(--dk-accent-soft); }
+:root[data-dk-theme] .ant-splitter-panel { background: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dk-backdrop-mesh, .dk-spinner, .dk-float, .dk-harness { animation: none !important; }
+  .dk-glass, .dk-btn, .dk-metric, .dk-evidence-tile { transition-duration: 0.01ms !important; }
+}
+
+@media (max-width: 640px) {
+  .dk-page-header { align-items: flex-start; flex-direction: column; gap: 16px; }
+  .dk-slider-grid { grid-template-columns: 1fr; gap: 4px; }
+  .dk-decision-row { grid-template-columns: 1fr; }
+  .dk-decision-actions { justify-content: flex-end; }
+  .dk-bg-grid { grid-template-columns: 1fr; }
+}
+
+/* Touch targets for overlay controls (UIUX accessibility pass, T-45E77C86) */
+@media (pointer: coarse) {
+  .ant-modal-close,
+  .ant-drawer-close {
+    width: 44px;
+    height: 44px;
+    top: 8px;
+    right: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ant-modal-close-x,
+  .ant-drawer-close .anticon {
+    font-size: 18px;
+    line-height: 1;
+  }
+  .dk-btn { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

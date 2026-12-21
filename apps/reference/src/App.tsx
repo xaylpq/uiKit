@@ -30,17 +30,18 @@ import { Components } from './pages/Components';
 import { Planning } from './pages/Planning';
 import { LayoutLab } from './pages/LayoutLab';
 import { Patterns } from './pages/Patterns';
+import { t } from './l10n';
 
 type Route = '/' | '/foundations' | '/theme' | '/components' | '/data' | '/layout' | '/patterns';
 
 const NAV: { to: Route; label: string; icon: React.ReactNode; group: string; caption: string }[] = [
-  { to: '/', label: 'Обзор', icon: <AppstoreOutlined />, group: 'Начало', caption: 'Зачем этот kit' },
-  { to: '/foundations', label: 'Основа', icon: <ExperimentOutlined />, group: 'Основа', caption: 'Токены и материал' },
-  { to: '/theme', label: 'Тема и фон', icon: <BgColorsOutlined />, group: 'Основа', caption: 'Theme Studio' },
-  { to: '/components', label: 'Компоненты', icon: <BuildOutlined />, group: 'Библиотека', caption: '20+ экспортов' },
-  { to: '/data', label: 'Данные · Гант', icon: <ProjectOutlined />, group: 'Библиотека', caption: 'Dataset · Kanban · Gantt' },
-  { to: '/layout', label: 'Layout · AntD', icon: <LayoutOutlined />, group: 'Библиотека', caption: '12 инструментов' },
-  { to: '/patterns', label: 'Паттерны', icon: <AppstoreOutlined />, group: 'Библиотека', caption: 'Owner Console' },
+  { to: '/', label: t('ref.nav.overview.label'), icon: <AppstoreOutlined />, group: t('ref.nav.group.start'), caption: t('ref.nav.overview.caption') },
+  { to: '/foundations', label: t('ref.nav.foundations.label'), icon: <ExperimentOutlined />, group: t('ref.nav.group.foundations'), caption: t('ref.nav.foundations.caption') },
+  { to: '/theme', label: t('ref.common.themeAndBackground'), icon: <BgColorsOutlined />, group: t('ref.nav.group.foundations'), caption: t('ref.nav.theme.caption') },
+  { to: '/components', label: t('ref.nav.components.label'), icon: <BuildOutlined />, group: t('ref.nav.group.library'), caption: t('ref.nav.components.caption') },
+  { to: '/data', label: t('ref.nav.data.label'), icon: <ProjectOutlined />, group: t('ref.nav.group.library'), caption: t('ref.nav.data.caption') },
+  { to: '/layout', label: t('ref.nav.layout.label'), icon: <LayoutOutlined />, group: t('ref.nav.group.library'), caption: t('ref.nav.layout.caption') },
+  { to: '/patterns', label: t('ref.nav.patterns.label'), icon: <AppstoreOutlined />, group: t('ref.nav.group.library'), caption: t('ref.nav.patterns.caption') },
 ];
 
 function readRoute(): Route {
@@ -75,20 +76,20 @@ function ReferenceApp() {
   return (
     <>
       <ThemeBackdrop />
-      <a className="ref-skip-link" href="#ref-content">Перейти к содержанию</a>
+      <a className="ref-skip-link" href="#ref-content">{t('ref.app.skipToContent')}</a>
       <div className="ref-app">
         <div className={`ref-nav-backdrop ${mobileNav ? 'is-visible' : ''}`} onClick={() => setMobileNav(false)} />
         <GlassPanel tone="strong" padding="none" className={`ref-sidebar ${mobileNav ? 'is-open' : ''}`}>
           <div className="ref-sidebar-brand-row">
-            <a className="ref-brand" href="#/" aria-label="devkit UI — на главную">
+            <a className="ref-brand" href="#/" aria-label={t('ref.app.brandHomeAria')}>
               <span className="ref-brand-mark"><i>d</i></span>
               <span className="ref-brand-copy"><strong>devkit UI</strong><small>liquid glass kit</small></span>
             </a>
-            <button className="ref-sidebar-close" onClick={() => setMobileNav(false)} aria-label="Закрыть меню"><CloseOutlined /></button>
+            <button className="ref-sidebar-close" onClick={() => setMobileNav(false)} aria-label={t('ref.app.closeMenuAria')}><CloseOutlined /></button>
           </div>
           <div className="ref-side-meta"><Badge tone="info" dot>v0.1 · reference kit</Badge><span>Ant Design 6.7</span></div>
 
-          <nav className="ref-nav" aria-label="Разделы UI kit">
+          <nav className="ref-nav" aria-label={t('ref.app.navAria')}>
             {groups.map((group) => (
               <div className="ref-nav-group" key={group}>
                 <div className="ref-nav-label">{group}</div>
@@ -111,33 +112,33 @@ function ReferenceApp() {
           <div className="ref-side-note">
             <div className="ref-side-note-icon"><LayoutOutlined /></div>
             <div>
-              <strong>Layout Lab внутри</strong>
+              <strong>{t('ref.app.sideNoteTitle')}</strong>
               <span>Layout · Grid · Flex · Space · Splitter · Affix · Anchor · Masonry · Watermark</span>
             </div>
           </div>
 
           <div className="ref-side-foot">
             <a href="https://github.com/xaylpq/uiKit" target="_blank" rel="noreferrer"><GithubOutlined /> xaylpq/uiKit <ArrowRightOutlined /></a>
-            <small>сделан из atlas · atlas-personal · devkit prototype</small>
+            <small>{t('ref.app.footerNote')}</small>
           </div>
         </GlassPanel>
 
         <div className="ref-main">
           <GlassPanel tone="default" padding="none" className="ref-topbar">
             <div className="ref-topbar-left">
-              <button className="ref-mobile-menu" onClick={() => setMobileNav(true)} aria-label="Открыть меню"><MenuOutlined /></button>
+              <button className="ref-mobile-menu" onClick={() => setMobileNav(true)} aria-label={t('ref.app.openMenuAria')}><MenuOutlined /></button>
               <div className="ref-breadcrumb"><span>devkit UI</span><i>/</i><strong>{active.label}</strong></div>
             </div>
             <div className="ref-topbar-right">
               <span className="ref-status-chip"><i /> React 19 · AntD 6.7</span>
               <IconButton
-                label={resolved === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему'}
+                label={resolved === 'dark' ? t('ref.app.themeToLight') : t('ref.app.themeToDark')}
                 size="sm"
                 onClick={() => setPrefs({ ...prefs, mode: resolved === 'dark' ? 'light' : 'dark' })}
               >
                 <BulbOutlined />
               </IconButton>
-              <Button variant="glass" size="sm" icon={<BgColorsOutlined />} onClick={() => setStudioOpen(true)} className="ref-theme-trigger">Тема и фон</Button>
+              <Button variant="glass" size="sm" icon={<BgColorsOutlined />} onClick={() => setStudioOpen(true)} className="ref-theme-trigger">{t('ref.common.themeAndBackground')}</Button>
             </div>
           </GlassPanel>
 
