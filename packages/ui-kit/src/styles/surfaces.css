@@ -1,0 +1,113 @@
+/* ---------- Liquid glass surfaces ---------- */
+
+.dk-glass {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--dk-glass-border);
+  border-radius: var(--dk-radius);
+  background: var(--dk-glass-bg);
+  box-shadow: var(--dk-glass-shadow);
+  backdrop-filter: blur(var(--dk-blur)) saturate(var(--dk-saturate));
+  -webkit-backdrop-filter: blur(var(--dk-blur)) saturate(var(--dk-saturate));
+  transition: transform 0.28s var(--dk-ease), box-shadow 0.28s var(--dk-ease), background 0.28s ease, border-color 0.28s ease;
+}
+
+.dk-glass::before {
+  position: absolute;
+  z-index: 0;
+  top: -55%;
+  right: -10%;
+  width: 72%;
+  height: 115%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.3) 0%, transparent 68%);
+  content: "";
+  pointer-events: none;
+  transform: rotate(-18deg);
+}
+
+:root[data-dk-theme="dark"] .dk-glass::before {
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.09) 0%, transparent 68%);
+}
+
+.dk-glass > * {
+  position: relative;
+  z-index: 1;
+}
+
+.dk-glass-strong { background: var(--dk-glass-bg-strong); }
+.dk-glass-soft { background: var(--dk-glass-bg-soft); }
+
+.dk-glass-dark {
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #f3f5ff;
+  background:
+    radial-gradient(360px 240px at 92% 0%, rgba(110, 108, 240, 0.38), transparent 70%),
+    linear-gradient(144deg, rgba(29, 32, 52, 0.92), rgba(14, 17, 31, 0.88));
+  box-shadow: 0 28px 65px -26px rgba(7, 10, 30, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.13);
+}
+
+.dk-glass-interactive,
+.dk-glass.is-interactive { cursor: pointer; }
+.dk-glass.is-interactive:hover {
+  border-color: color-mix(in srgb, var(--dk-accent) 28%, var(--dk-glass-border));
+  box-shadow: 0 28px 60px -25px color-mix(in srgb, var(--dk-accent) 32%, rgba(20, 25, 60, 0.35)), inset 0 1px 0 rgba(255, 255, 255, 0.86);
+  transform: translateY(-3px);
+}
+
+.dk-pad-none { padding: 0; }
+.dk-pad-sm { padding: 14px; }
+.dk-pad-md { padding: 22px; }
+.dk-pad-lg { padding: 30px; }
+
+.dk-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.dk-card-head h3 {
+  margin: 0;
+  color: var(--dk-text);
+  font-size: 19px;
+  font-weight: 670;
+  letter-spacing: -0.036em;
+  line-height: 1.18;
+}
+
+.dk-card-head .dk-eyebrow { margin-bottom: 5px; }
+
+.dk-page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.dk-page-header h1 {
+  margin: 0;
+  color: var(--dk-text);
+  font-size: clamp(32px, 3.5vw, 46px);
+  font-weight: 680;
+  letter-spacing: -0.056em;
+  line-height: 1.03;
+}
+
+.dk-page-header p {
+  max-width: 630px;
+  margin: 11px 0 0;
+  color: var(--dk-text-2);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.dk-page-actions {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}

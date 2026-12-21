@@ -1,0 +1,30 @@
+/* ---------- Ant Design bridge: glass skins for built-in widgets ---------- */
+
+:root[data-dk-theme] .ant-btn { border-radius: 12px; font-weight: 600; box-shadow: none; }
+:root[data-dk-theme] .ant-btn-default { border-color: var(--dk-border); color: var(--dk-text); background: var(--dk-glass-bg-strong); }
+:root[data-dk-theme] .ant-btn-default:hover { border-color: var(--dk-accent-line) !important; color: var(--dk-accent) !important; background: var(--dk-glass-bg-strong) !important; }
+:root[data-dk-theme] .ant-btn-primary { box-shadow: 0 10px 22px -12px var(--dk-accent); }
+
+:root[data-dk-theme] .ant-input,
+:root[data-dk-theme] .ant-input-affix-wrapper,
+:root[data-dk-theme] .ant-input-number,
+:root[data-dk-theme] .ant-picker,
+:root[data-dk-theme] .ant-select .ant-select-selector {
+  border-color: var(--dk-border) !important;
+  color: var(--dk-text) !important;
+  background: var(--dk-field-bg) !important;
+  box-shadow: none !important;
+}
+:root[data-dk-theme] .ant-input::placeholder,
+:root[data-dk-theme] .ant-input-affix-wrapper input::placeholder { color: var(--dk-text-3); }
+:root[data-dk-theme] .ant-input:hover,
+:root[data-dk-theme] .ant-input-affix-wrapper:hover,
+:root[data-dk-theme] .ant-select:hover .ant-select-selector,
+:root[data-dk-theme] .ant-input:focus,
+:root[data-dk-theme] .ant-input-affix-wrapper-focused,
+:root[data-dk-theme] .ant-select-focused .ant-select-selector {
+  border-color: var(--dk-accent-line) !important;
+  box-shadow: 0 0 0 3px var(--dk-accent-soft) !important;
+}
+:root[data-dk-theme] .ant-input-affix-wrapper > input.ant-input { background: transparent !important; }
+:root[data-dk-theme] .ant-input-textarea-show-count::after { color: var(--dk-text-3); }

@@ -1,0 +1,136 @@
+/* ---------- Liquid-glass backdrop ---------- */
+
+.dk-backdrop {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--dk-backdrop-base);
+}
+
+.dk-backdrop-mesh {
+  position: absolute;
+  inset: -16%;
+  background:
+    radial-gradient(42% 48% at 12% 20%, var(--dk-backdrop-1) 0%, transparent 70%),
+    radial-gradient(40% 50% at 88% 10%, var(--dk-backdrop-2) 0%, transparent 72%),
+    radial-gradient(45% 48% at 66% 88%, var(--dk-backdrop-3) 0%, transparent 72%),
+    radial-gradient(42% 44% at 18% 92%, var(--dk-backdrop-4) 0%, transparent 72%);
+  filter: blur(6px) saturate(1.15);
+  animation: dk-drift 24s ease-in-out infinite alternate;
+  transition: opacity 0.45s ease;
+}
+
+.dk-backdrop-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.2;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.28) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.28) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at center, #000 0%, transparent 75%);
+  transition: opacity 0.45s ease;
+}
+
+:root[data-dk-theme="dark"] .dk-backdrop-grid {
+  opacity: 0.16;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+}
+
+.dk-backdrop[data-kind="lagoon"] {
+  --dk-backdrop-1: #8fe5df;
+  --dk-backdrop-2: #a7f1d1;
+  --dk-backdrop-3: #ffe7c1;
+  --dk-backdrop-4: #99c7fa;
+  background: linear-gradient(140deg, #e8fbf8 0%, #eef9ff 48%, #fff9ec 100%);
+}
+
+.dk-backdrop[data-kind="lagoon"] .dk-backdrop-mesh {
+  animation-duration: 28s;
+  animation-direction: alternate-reverse;
+}
+
+.dk-backdrop[data-kind="dusk"] {
+  --dk-backdrop-1: #5750c8;
+  --dk-backdrop-2: #d9538b;
+  --dk-backdrop-3: #ff9f65;
+  --dk-backdrop-4: #396bcd;
+  background: linear-gradient(135deg, #251e5c 0%, #492b6b 42%, #6e304f 100%);
+}
+
+.dk-backdrop[data-kind="dusk"] + * { color: #f6f3ff; }
+
+.dk-backdrop[data-kind="paper"] {
+  --dk-backdrop-1: #e1d6c9;
+  --dk-backdrop-2: #f1e9dd;
+  --dk-backdrop-3: #e7e3de;
+  --dk-backdrop-4: #dce7e4;
+  background: linear-gradient(135deg, #f6f2ec, #f1f2f3);
+}
+
+:root[data-dk-theme="dark"] .dk-backdrop[data-kind="paper"] {
+  --dk-backdrop-1: #353a4c;
+  --dk-backdrop-2: #2b303d;
+  --dk-backdrop-3: #423a3b;
+  --dk-backdrop-4: #293e46;
+  background: linear-gradient(135deg, #161a24, #151923);
+}
+
+.dk-backdrop[data-kind="paper"] .dk-backdrop-mesh { opacity: 0.55; filter: blur(10px); }
+.dk-backdrop[data-kind="paper"] .dk-backdrop-grid {
+  opacity: 0.66;
+  background-size: 28px 28px;
+  background-image:
+    linear-gradient(var(--dk-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--dk-border) 1px, transparent 1px);
+  mask-image: none;
+}
+
+.dk-backdrop[data-kind="none"] .dk-backdrop-mesh,
+.dk-backdrop[data-kind="none"] .dk-backdrop-grid,
+.dk-backdrop[data-kind="image"] .dk-backdrop-mesh,
+.dk-backdrop[data-kind="image"] .dk-backdrop-grid { display: none; }
+
+.dk-backdrop[data-kind="none"] { background: var(--dk-bg-canvas); }
+.dk-backdrop[data-kind="image"] { background: var(--dk-bg-canvas); }
+
+.dk-backdrop-image {
+  position: absolute;
+  inset: -28px;
+  background-position: center;
+  background-size: cover;
+  filter: blur(var(--dk-image-blur, 0px));
+  transition: filter 0.3s ease;
+}
+
+.dk-backdrop-scrim {
+  position: absolute;
+  inset: 0;
+  display: none;
+  background: var(--dk-image-scrim, rgba(242, 244, 252, 0.2));
+  transition: background 0.3s ease;
+}
+
+.dk-backdrop[data-kind="image"] .dk-backdrop-scrim { display: block; }
+
+:root[data-dk-theme="dark"] .dk-backdrop[data-kind="lagoon"] {
+  --dk-backdrop-1: #0e6f78;
+  --dk-backdrop-2: #0e655b;
+  --dk-backdrop-3: #76552b;
+  --dk-backdrop-4: #154b7e;
+  background: linear-gradient(135deg, #0b222e 0%, #0b2630 48%, #172431 100%);
+}
+
+@keyframes dk-drift {
+  0% { transform: translate3d(-1.5%, -1%, 0) scale(1.02) rotate(-1deg); }
+  50% { transform: translate3d(1.5%, 1.5%, 0) scale(1.05) rotate(1deg); }
+  100% { transform: translate3d(0.5%, -1%, 0) scale(1.03) rotate(0deg); }
+}
+
+:root[data-dk-effects="off"] .dk-backdrop-mesh,
+:root[data-dk-effects="off"] .dk-float,
+:root[data-dk-effects="off"] .dk-harness { animation: none !important; }

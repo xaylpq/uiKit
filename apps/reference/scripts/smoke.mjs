@@ -36,7 +36,7 @@ try {
 
   // Theme Studio: dark mode, accent, photo background, persistence.
   await page.locator('.ref-nav-item[href="#/theme"]').click();
-  await page.getByRole('heading', { name: 'Внешний вид — часть API.' }).waitFor();
+  await page.getByRole('heading', { name: 'Внешний вид: часть API.' }).waitFor();
   await page.locator('.theme-lab-controls .ant-segmented-item', { hasText: 'Тёмная' }).click();
   await page.waitForFunction(() => document.documentElement.dataset.dkTheme === 'dark');
   await page.getByRole('button', { name: 'Акцент #148b75' }).first().click();

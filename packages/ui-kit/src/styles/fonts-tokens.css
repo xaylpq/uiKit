@@ -1,0 +1,250 @@
+/*
+ * @xaylpq/ui-kit вЂ” liquid glass layer.
+ * Extracted and evolved from atlas / atlas-personal (theme tokens, glass
+ * surfaces, controls, badges) and the approved Devkit Owner Console prototype.
+ */
+
+/* ---------- Self-hosted webfonts ----------
+ * Onest Variable (UI, 100вЂ“900) and JetBrains Mono Variable (mono, 100вЂ“800),
+ * both SIL Open Font License 1.1. Files are vendored from the
+ * @fontsource-variable/* packages (see ./fonts/LICENSE-*.txt) and emitted by
+ * Vite as hashed assets, so there is no CDN or runtime network dependency.
+ * Only Cyrillic and Latin subsets are bundled; the browser fetches a subset
+ * only when the page actually contains glyphs from its unicode-range.
+ */
+
+/* Onest вЂ” Cyrillic Extended */
+@font-face {
+  font-family: "Onest Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/onest-cyrillic-ext-wght-normal.woff2?no-inline") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+/* Onest вЂ” Cyrillic */
+@font-face {
+  font-family: "Onest Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/onest-cyrillic-wght-normal.woff2?no-inline") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+/* Onest вЂ” Latin Extended */
+@font-face {
+  font-family: "Onest Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/onest-latin-ext-wght-normal.woff2?no-inline") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Onest вЂ” Latin */
+@font-face {
+  font-family: "Onest Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/onest-latin-wght-normal.woff2?no-inline") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* JetBrains Mono вЂ” Cyrillic Extended */
+@font-face {
+  font-family: "JetBrains Mono Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url("../fonts/jetbrains-mono-cyrillic-ext-wght-normal.woff2?no-inline") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+/* JetBrains Mono вЂ” Cyrillic */
+@font-face {
+  font-family: "JetBrains Mono Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url("../fonts/jetbrains-mono-cyrillic-wght-normal.woff2?no-inline") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+/* JetBrains Mono вЂ” Latin Extended */
+@font-face {
+  font-family: "JetBrains Mono Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url("../fonts/jetbrains-mono-latin-ext-wght-normal.woff2?no-inline") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* JetBrains Mono вЂ” Latin */
+@font-face {
+  font-family: "JetBrains Mono Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url("../fonts/jetbrains-mono-latin-wght-normal.woff2?no-inline") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --dk-accent: #5b5ce6;
+  --dk-accent-contrast: #ffffff;
+  --dk-radius: 22px;
+  --dk-blur: 18px;
+  --dk-saturate: 175%;
+  --dk-glass-bg: rgba(255, 255, 255, 0.82);
+  --dk-glass-bg-strong: rgba(255, 255, 255, 0.94);
+  --dk-glass-bg-soft: rgba(255, 255, 255, 0.66);
+  --dk-glass-border: rgba(255, 255, 255, 0.72);
+  --dk-border: rgba(28, 35, 65, 0.075);
+  --dk-border-strong: rgba(28, 35, 65, 0.13);
+  --dk-glass-shadow: 0 24px 52px -28px rgba(47, 55, 112, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.86);
+  --dk-text: #171a27;
+  --dk-text-2: #5f6679;
+  --dk-text-3: #646b7d;
+  --dk-bg-canvas: #edf1fa;
+  --dk-accent-soft: color-mix(in srgb, var(--dk-accent) 12%, transparent);
+  --dk-accent-line: color-mix(in srgb, var(--dk-accent) 26%, transparent);
+  --dk-ok: #0e6f52;
+  --dk-ok-soft: #e3f6ed;
+  --dk-warn: #8f5c0e;
+  --dk-warn-soft: #fff0d4;
+  --dk-danger: #a63652;
+  --dk-danger-soft: #ffe9ef;
+  --dk-info: #2d6ed8;
+  --dk-info-soft: #e8f1ff;
+  --dk-violet: #5140c0;
+  --dk-violet-soft: #efedff;
+  --dk-teal: #0e7d68;
+  --dk-teal-soft: #e2f6f1;
+  --dk-amber: #8d5a0e;
+  --dk-amber-soft: #fff0d9;
+  --dk-pink: #a1365d;
+  --dk-pink-soft: #ffeaf2;
+  --dk-track: rgba(24, 30, 55, 0.085);
+  --dk-field-bg: rgba(255, 255, 255, 0.58);
+  /* Solid surfaces for floating UI (menus, popovers, dialogs, drawers). Unlike
+     the glass tokens these are always 100% opaque, so content behind an
+     overlay never bleeds through and text contrast stays predictable. */
+  --dk-surface: #ffffff;
+  --dk-surface-2: #f4f6fc;
+  --dk-surface-3: #e9edf7;
+  --dk-overlay-border: rgba(28, 35, 65, 0.12);
+  --dk-overlay-shadow: 0 24px 60px -24px rgba(20, 25, 60, 0.36), 0 2px 8px rgba(20, 25, 60, 0.08);
+  --dk-font: "Onest Variable", "Onest", "Segoe UI Variable", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --dk-font-mono: "JetBrains Mono Variable", "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  --dk-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Calm data-first scale (T-45E77C86). Prefer these over raw px in app CSS. */
+  --dk-fs-xs: 11px;
+  --dk-fs-sm: 12px;
+  --dk-fs-body: 13.5px;
+  --dk-fs-md: 15px;
+  --dk-fs-lg: 18px;
+  --dk-fs-h2: 22px;
+  --dk-fs-h1: clamp(28px, 2.6vw, 36px);
+  --dk-lh-tight: 1.25;
+  --dk-lh-body: 1.55;
+  --dk-space-1: 4px;
+  --dk-space-2: 8px;
+  --dk-space-3: 12px;
+  --dk-space-4: 16px;
+  --dk-space-5: 24px;
+  --dk-space-6: 32px;
+  --dk-radius-sm: 10px;
+  --dk-radius-md: 14px;
+  --dk-radius-lg: 18px;
+  --dk-radius-xl: 24px;
+  --dk-focus-ring: 0 0 0 2px var(--dk-bg-canvas), 0 0 0 4px var(--dk-accent);
+  color-scheme: light;
+}
+
+:root[data-dk-theme="dark"] {
+  --dk-text: #f2f4ff;
+  --dk-text-2: #aab1c6;
+  --dk-text-3: #838da5;
+  --dk-bg-canvas: #0c1020;
+  --dk-accent-soft: color-mix(in srgb, var(--dk-accent) 20%, transparent);
+  --dk-accent-line: color-mix(in srgb, var(--dk-accent) 42%, transparent);
+  --dk-ok: #56d3a3;
+  --dk-ok-soft: rgba(48, 157, 120, 0.18);
+  --dk-warn: #ffc45b;
+  --dk-warn-soft: rgba(208, 146, 45, 0.18);
+  --dk-danger: #ff8197;
+  --dk-danger-soft: rgba(213, 80, 108, 0.18);
+  --dk-info: #77a8ff;
+  --dk-info-soft: rgba(71, 121, 224, 0.2);
+  --dk-violet: #aaa2ff;
+  --dk-violet-soft: rgba(116, 102, 233, 0.2);
+  --dk-teal: #6ddfc6;
+  --dk-teal-soft: rgba(39, 152, 132, 0.2);
+  --dk-amber: #ffc36a;
+  --dk-amber-soft: rgba(208, 137, 38, 0.18);
+  --dk-pink: #ff92b5;
+  --dk-pink-soft: rgba(196, 78, 117, 0.2);
+  --dk-track: rgba(255, 255, 255, 0.1);
+  --dk-field-bg: rgba(12, 16, 32, 0.36);
+  --dk-surface: #171c2c;
+  --dk-surface-2: #1e2438;
+  --dk-surface-3: #283049;
+  --dk-overlay-border: rgba(255, 255, 255, 0.14);
+  --dk-overlay-shadow: 0 28px 70px -24px rgba(0, 4, 22, 0.86), 0 2px 10px rgba(0, 4, 22, 0.42);
+  color-scheme: dark;
+}
+
+:root {
+  --dk-backdrop-1: #bfc4ff;
+  --dk-backdrop-2: #a7e4f5;
+  --dk-backdrop-3: #ffd7c7;
+  --dk-backdrop-4: #d5c7ff;
+  --dk-backdrop-base: linear-gradient(135deg, #eef1ff 0%, #f4eeff 46%, #e7f8f8 100%);
+}
+
+:root[data-dk-theme="dark"] {
+  --dk-backdrop-1: #35328f;
+  --dk-backdrop-2: #126b79;
+  --dk-backdrop-3: #7e3d5c;
+  --dk-backdrop-4: #4b3190;
+  --dk-backdrop-base: linear-gradient(135deg, #101325 0%, #17132e 48%, #0b1c28 100%);
+}
+
+.dk-ant-app {
+  min-height: 100vh;
+  overflow-x: clip;
+  color: var(--dk-text);
+  font-family: var(--dk-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+.dk-ant-app button,
+.dk-ant-app input,
+.dk-ant-app textarea,
+.dk-ant-app select {
+  font-family: inherit;
+}
+
+.dk-ant-app ::selection {
+  color: var(--dk-text);
+  background: color-mix(in srgb, var(--dk-accent) 25%, transparent);
+}
+
+.dk-eyebrow {
+  margin-bottom: 7px;
+  color: var(--dk-text-3);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.dk-muted { color: var(--dk-text-2); }
+.dk-mono { font-family: var(--dk-font-mono); }
