@@ -1,4 +1,4 @@
-﻿/*
+/*
  * @xaylpq/ui-kit вЂ” liquid glass layer.
  * Extracted and evolved from atlas / atlas-personal (theme tokens, glass
  * surfaces, controls, badges) and the approved Devkit Owner Console prototype.
@@ -110,7 +110,7 @@
   --dk-glass-shadow: 0 24px 52px -28px rgba(47, 55, 112, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.86);
   --dk-text: #171a27;
   --dk-text-2: #5f6679;
-  --dk-text-3: #8b91a3;
+  --dk-text-3: #646b7d;
   --dk-bg-canvas: #edf1fa;
   --dk-accent-soft: color-mix(in srgb, var(--dk-accent) 12%, transparent);
   --dk-accent-line: color-mix(in srgb, var(--dk-accent) 26%, transparent);
