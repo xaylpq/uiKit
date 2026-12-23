@@ -1,6 +1,6 @@
 {
   "name": "devkit-ui-kit-workspace",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "Devkit UI Kit — liquid glass reference design system and Ant Design layout lab.",

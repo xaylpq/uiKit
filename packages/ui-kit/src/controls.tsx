@@ -212,11 +212,23 @@ export function CheckboxField({
   disabled?: boolean;
   hint?: string;
 }) {
+  const id = useId();
+  const labelId = `${id}-label`;
+  const hintId = `${id}-hint`;
   return (
-    <label className={cx('dk-check-field', disabled && 'is-disabled')}>
-      <Checkbox checked={checked} onChange={(event) => onChange(event.target.checked)} disabled={disabled} />
-      <span><strong>{label}</strong>{hint && <small>{hint}</small>}</span>
-    </label>
+    <Checkbox
+      className={cx('dk-check-field', disabled && 'is-disabled')}
+      checked={checked}
+      onChange={(event) => onChange(event.target.checked)}
+      disabled={disabled}
+      aria-labelledby={labelId}
+      aria-describedby={hint ? hintId : undefined}
+    >
+      <span className="dk-check-copy">
+        <strong id={labelId}>{label}</strong>
+        {hint && <small id={hintId}>{hint}</small>}
+      </span>
+    </Checkbox>
   );
 }
 
@@ -233,10 +245,23 @@ export function SwitchField({
   onChange: (checked: boolean) => void;
   disabled?: boolean;
 }) {
+  const id = useId();
+  const labelId = `${id}-label`;
+  const hintId = `${id}-hint`;
   return (
     <div className={cx('dk-switch-row', disabled && 'is-disabled')}>
-      <span><strong>{label}</strong>{hint && <small>{hint}</small>}</span>
-      <Switch checked={checked} onChange={onChange} disabled={disabled} aria-label={typeof label === 'string' ? label : undefined} />
+      <label className="dk-switch-copy" htmlFor={id}>
+        <strong id={labelId}>{label}</strong>
+        {hint && <small id={hintId}>{hint}</small>}
+      </label>
+      <Switch
+        id={id}
+        checked={checked}
+        onChange={onChange}
+        disabled={disabled}
+        aria-labelledby={labelId}
+        aria-describedby={hint ? hintId : undefined}
+      />
     </div>
   );
 }

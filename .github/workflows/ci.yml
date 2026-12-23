@@ -29,3 +29,4 @@ jobs:
           cat /tmp/uikit-preview.log
           exit 1
       - run: npm run test:ui
+      - run: npm run test:ux

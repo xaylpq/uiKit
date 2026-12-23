@@ -6,7 +6,6 @@ import {
   Input,
   Segmented,
   Slider,
-  Switch,
   theme as antdTheme,
 } from 'antd';
 import { BgColorsOutlined } from '@ant-design/icons';
@@ -14,6 +13,7 @@ import ruRU from 'antd/locale/ru_RU.js';
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { t } from './i18n';
+import { SwitchField } from './controls';
 import { Drawer } from './overlays';
 import type { DrawerProps } from './overlays';
 import { cx } from './primitives';
@@ -486,10 +486,12 @@ export function ThemeStudio({ compact = false }: { compact?: boolean }) {
           <TokenSlider label={t('ui.theme.opacity')} value={prefs.opacity} min={24} max={96} suffix="%" onChange={(opacity) => update({ opacity })} />
           <TokenSlider label={t('ui.theme.radius')} value={prefs.radius} min={8} max={32} suffix=" px" onChange={(radius) => update({ radius })} />
         </div>
-        <div className="dk-switch-row">
-          <span><strong>{t('ui.theme.effects')}</strong><small>{t('ui.theme.effectsHint')}</small></span>
-          <Switch checked={prefs.effects} onChange={(effects) => update({ effects })} aria-label={t('ui.theme.effects')} />
-        </div>
+        <SwitchField
+          label={t('ui.theme.effects')}
+          hint={t('ui.theme.effectsHint')}
+          checked={prefs.effects}
+          onChange={(effects) => update({ effects })}
+        />
       </section>
 
       <section className="dk-studio-section">
