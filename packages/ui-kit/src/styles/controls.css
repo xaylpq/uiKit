@@ -164,13 +164,20 @@
 .dk-field > label { color: var(--dk-text-2); font-size: 11px; font-weight: 650; }
 .dk-field-hint { color: var(--dk-text-3); font-size: 11px; line-height: 1.4; }
 .dk-field-error { color: var(--dk-danger); font-size: 11px; line-height: 1.4; }
-.dk-check-field { display: flex; align-items: flex-start; gap: 8px; color: var(--dk-text-2); font-size: 11px; cursor: pointer; }
-.dk-check-field > span:last-child { display: flex; flex-direction: column; gap: 2px; }
+.dk-check-field.ant-checkbox-wrapper { display: flex; align-items: flex-start; color: var(--dk-text-2); font-size: 11px; cursor: pointer; }
+.dk-check-copy { display: flex; flex-direction: column; gap: 2px; }
 .dk-check-field strong { color: var(--dk-text); font-weight: 600; }
 .dk-check-field small { color: var(--dk-text-3); font-size: 11px; }
 .dk-check-field.is-disabled, .dk-switch-row.is-disabled { opacity: 0.5; }
 
 .dk-switch-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; color: var(--dk-text); font-size: 11px; }
-.dk-switch-row > span { display: flex; flex-direction: column; gap: 2px; }
+.dk-switch-copy { display: flex; flex: 1; flex-direction: column; gap: 2px; cursor: pointer; }
 .dk-switch-row strong { font-weight: 630; }
 .dk-switch-row small { color: var(--dk-text-3); font-size: 11px; }
+.dk-check-field.ant-checkbox-wrapper.is-disabled, .dk-switch-row.is-disabled .dk-switch-copy { cursor: not-allowed; }
+
+@media (max-width: 680px), (pointer: coarse) {
+  .dk-check-field.ant-checkbox-wrapper { min-height: 44px; align-items: center; padding: 6px 0; }
+  .dk-switch-row { min-height: 44px; }
+  .dk-switch-copy { min-height: 44px; justify-content: center; padding: 6px 0; }
+}

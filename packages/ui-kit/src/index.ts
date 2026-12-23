@@ -110,3 +110,5 @@ export type { DatasetColumn, DatasetProps, GanttItem, GanttProps, KanbanBoardPro
 
 export { getLocale, ru, setLocale, t } from './i18n';
 export type { Locale, MessageKey } from './i18n';
+
+export { LiquidTabs } from './navigation';

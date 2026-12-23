@@ -134,6 +134,24 @@ try {
   await mobile.getByRole('heading', { name: 'Библиотека материалов и состояний.' }).waitFor();
   await mobile.waitForTimeout(250);
   assert.ok(await mobile.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
+  const checkbox = mobile.getByRole('checkbox', { name: 'Уведомлять о готовности', exact: true });
+  const switchControl = mobile.getByRole('switch', { name: 'Напоминать о решениях', exact: true });
+  for (const control of [checkbox, switchControl]) {
+    assert.ok(await control.evaluate((element) =>
+      Array.from(element.labels).some((label) => label.getBoundingClientRect().height >= 44)
+    ), 'visible label provides a 44px touch target');
+  }
+  await mobile.getByText('Уведомлять о готовности', { exact: true }).click();
+  assert.equal(await checkbox.isChecked(), false);
+  await checkbox.focus();
+  await mobile.keyboard.press('Space');
+  assert.equal(await checkbox.isChecked(), true);
+  await mobile.getByText('Напоминать о решениях', { exact: true }).click();
+  assert.equal(await switchControl.getAttribute('aria-checked'), 'true');
+  await switchControl.focus();
+  await mobile.keyboard.press('Space');
+  assert.equal(await switchControl.getAttribute('aria-checked'), 'false');
+  console.log('✓ checkbox и switch: доступные имена, нажатие по подписи и клавиатура на 390 px');
   for (const route of ['/foundations', '/theme', '/data', '/layout', '/patterns']) {
     await mobile.evaluate((next) => { window.location.hash = `#${next}`; }, route);
     await mobile.waitForTimeout(220);
